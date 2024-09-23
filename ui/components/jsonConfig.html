@@ -1,0 +1,87 @@
+<!-- master styles -->
+<link rel="stylesheet" href="./css/globals.css">
+
+<div id="container">
+    <div id="jsonConfig">
+        <h1>
+            <div class="tooltip">JSON
+                <span class="tooltiptext small">this is an advanced setting!!!<br />you can use this to allow batch changes in the ui<br>MAKE SURE YOU HAVE ALREADY SAVED YOUR WORK! PLZ</span>
+            </div>
+        </h1>
+        <button id="hideShow">show</button>
+        <button id="applyConfig">update UI</button>
+
+        <span id="error" class="hide">bad json; try again <a href="https://jsoneditoronline.org/beta" target="_blank">this might help</a></span>
+        <div id="configWrapper" class="hide">
+            <textarea id="json" name="dungeonData"></textarea>
+        </div>
+    </div>
+</div>
+
+
+<style>
+h1 {
+    padding-left: 12px;
+    color: var(--primary);
+    font-size: 25px;
+    display: inline-block;
+}
+
+button {
+    margin-left: 15px;
+}
+
+#jsonConfig {
+    /* height: 686px; */
+    width: 86%;
+    /*border: 1px solid #e9e9e9;*/
+    border-radius: 10px;
+    padding: 20px;
+    /* padding-left: 12%; */
+}
+
+#configWrapper {
+    display: flex;
+    /* flex-direction: row; */
+    /* padding-left: 20px; */
+    /* width: 86%; */
+    background-color: var(--white);
+    border: 1px solid #e9e9e9;
+    border-radius: 10px;
+    padding: 20px;
+    /* margin: 0 auto; */
+    justify-content: center;
+}
+
+#json {
+    width: 98%;
+    height: 300px;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+#error {
+    color: var(--errors);
+    margin-left: 16px;
+}
+
+.hide {
+    display: none !important;
+}
+
+.bad {
+    background-color: var(--redAlert);
+}
+
+#container {
+    top: 140px;
+    position: relative;
+    /* padding-left: 4vw; */
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+    /* margin: auto auto; */
+    align-content: center;
+    flex-wrap: wrap;
+}
+</style>

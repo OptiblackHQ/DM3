@@ -1,0 +1,228 @@
+<!-- master styles -->
+<link rel="stylesheet" href="./css/globals.css">
+
+<div id="container">
+    <ul id="navContainer">
+        <!-- <li><a href="#" id="navGlobal">Global</a></li>
+        <li><a href="#cohorts" id="navCohorts">Cohorts</a></li> -->
+        <!-- <li><a href="#json" id="navJson">JSON</a></li> -->
+        <div class="tooltip">
+            <li><a href="#" id="navSave">Save</a></li><span class="tooltiptext small">save the current dungeon as JSON</span>
+        </div>
+        <div class="tooltip">
+            <li><a href="#" id="navLoad">Load</a></li><span class="tooltiptext small">load a JSON dungeon into the UI</span>
+        </div>
+        <div class="tooltip">
+            <li><a href="#" id="navRun">Run</a></li><span class="tooltiptext small">send data to mixpanel</span>
+        </div>
+        <div class="tooltip">
+            <li><a href="#" id="refresh">Refresh</a></li><span class="tooltiptext small">send new data to an existing dungeon</span>
+        </div>
+        <div class="tooltip">
+            <li><a href="#" id="navOutline">Outline</a></li><span class="tooltiptext small">summary of data in current dungeon</span>
+        </div>
+
+        <li>
+            <div class="dropdown">
+                <a href="#" id="navTemplates">Templates <span class="caret">▼</span></a>
+                <div class="dropdown-content">
+                    <!-- <a href="#" class="dungeonTemplate" id="crypto">crypto</a> -->
+                    <a href="https://drive.google.com/drive/folders/1kWbpK09sj7FAKYfV8IiJY6JGjFKdMWJP?usp=sharing" class="dungeonTemplate" id="submit" target="_blank">submit template</a>
+                    <a href="https://drive.google.com/drive/folders/1ksilnqNOqgogUjVYcU662g-HpqZ4AS_C?usp=sharing" class="dungeonTemplate" id="submit" target="_blank">browse all</a>
+                </div>
+            </div>
+
+        </li>
+
+    </ul>
+    <input type="file" id="json_upload" accept=".json,.txt" />
+    <input type="file" id="dungeon_refresh" accept=".json,.txt" />
+
+    <!-- outline modal -->
+    <div id="outlineModal" class="modal">
+        <!-- Modal content -->
+        <div class="modalContent">
+
+            <h1>dungeon outline</h1>
+            <button id="saveOutline">save</button>
+            <ul>
+                <textarea id="outlineText" placeholder="could not make outline..." disabled></textarea>
+
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+
+<style>
+.tooltip {
+    border-bottom: none;
+}
+
+.tooltip .tooltiptext {
+    width: 250px;
+    background-color: #555;
+    color: var(--lightText);
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: -30px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    left: -13px;
+
+}
+
+#outlineText {
+    width: 98%;
+    height: 500px;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.modalContent ul {
+    list-style-type: none;
+}
+
+.modalContent li {
+    padding: 4px;
+}
+
+.modalContent span.cut {
+    padding-left: 8px;
+    opacity: .5
+}
+
+.modalContent input {
+    width: 300px;
+}
+
+.modalContent span.cut:hover {
+    opacity: 1;
+    cursor: pointer;
+}
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    padding-top: 50px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.4);
+
+}
+
+
+.modalContent {
+    background-color: #fefefe;
+    padding: 20px;
+    border: 1px solid #888;
+    position: absolute;
+    left: 12%;
+    top: 12%;
+    width: 75.6%;
+    padding-bottom: 2%;
+}
+
+
+span.caret {
+    font-size: 9px;
+}
+
+.dropdown {
+    float: left;
+    overflow: hidden;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.dropdown-content a {
+    float: none;
+    color: black;
+    padding: 9px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+}
+
+.show {
+    display: block;
+    margin-top: 9px;
+}
+
+.hidden {
+    display: none;
+}
+
+#container {
+    z-index: 99;
+    top: 60px;
+    position: fixed;
+    height: 40px;
+    width: 100%;
+    background-color: var(--white)
+}
+
+#navContainer {
+    display: inline-flex;
+    height: 40px;
+    background: #fff;
+    border-bottom: 1px solid #e9e9e9;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-around;
+    position: relative;
+
+}
+
+#json_upload {
+    display: none;
+}
+
+#dungeon_refresh {
+    display: none;
+}
+
+li {
+    list-style-type: none;
+    padding-left: 5%;
+    padding-right: 5%;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+a {
+    color: var(--darkText);
+    text-decoration: none;
+    opacity: .5;
+}
+
+
+a:hover {
+    opacity: 1;
+    /* border-bottom: 4px solid #4f44e0; */
+    border-bottom: 4px solid var(--primary);
+    padding-bottom: 3px;
+}
+
+/*TODO doesn't work*/
+input[type=text]:focus {
+    border: 2px solid red !important;
+}
+</style>

@@ -1,0 +1,135 @@
+<div id="container">
+    <div class="message">your dungeon is running...</div>
+    <div class="dice-loader dice-loader--3">
+        <div class="dice-loader__dot"></div>
+        <div class="dice-loader__dot"></div>
+        <div class="dice-loader__dot"></div>
+        <div class="dice-loader__dot"></div>
+        <div class="dice-loader__dot"></div>
+        <div class="dice-loader__dot"></div>
+    </div>
+</div>
+
+<style>
+#container {
+    /* background: white; */
+    /* height: 100%; */
+    /* display: flex; */
+    /* align-items: center; */
+    /* justify-content: space-between; */
+    margin: auto auto;
+    /* align-content: center; */
+    /* flex-wrap: nowrap; */
+    flex-direction: row;
+    /* top: 200px; */
+    /* left: 32vw; */
+    margin-top: 22vh;
+    position: absolute;
+    width: 100%;
+    z-index: 99;
+}
+
+.message {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.dice-loader {
+ 
+    position: relative;
+    height: 500px;
+    width: 500px;
+    margin: auto auto;
+}
+.dice-loader__dot {
+  position: absolute;
+  height: 50px;
+  width: 50px;
+  border-radius: 50%;
+  background-color: black;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0.2s ease-in-out, top 0.2s ease-in-out;
+}
+.dice-loader--2 .dice-loader__dot {
+  left: 33%;
+  top: 33%;
+}
+.dice-loader--2 .dice-loader__dot:nth-child(1) {
+  left: 66%;
+  top: 66%;
+}
+.dice-loader--3 .dice-loader__dot {
+  left: 33%;
+  top: 33%;
+}
+.dice-loader--3 .dice-loader__dot:nth-child(1) {
+  left: 66%;
+  top: 66%;
+}
+.dice-loader--3 .dice-loader__dot:nth-child(2) {
+  left: 50%;
+  top: 50%;
+}
+.dice-loader--4 .dice-loader__dot {
+  left: 25%;
+  top: 25%;
+}
+.dice-loader--4 .dice-loader__dot:nth-child(1) {
+  left: 75%;
+  top: 25%;
+}
+.dice-loader--4 .dice-loader__dot:nth-child(2) {
+  left: 25%;
+  top: 75%;
+}
+.dice-loader--4 .dice-loader__dot:nth-child(3) {
+  left: 75%;
+  top: 75%;
+}
+.dice-loader--5 .dice-loader__dot {
+  left: 25%;
+  top: 25%;
+}
+.dice-loader--5 .dice-loader__dot:nth-child(1) {
+  left: 75%;
+  top: 25%;
+}
+.dice-loader--5 .dice-loader__dot:nth-child(2) {
+  left: 25%;
+  top: 75%;
+}
+.dice-loader--5 .dice-loader__dot:nth-child(3) {
+  left: 75%;
+  top: 75%;
+}
+.dice-loader--5 .dice-loader__dot:nth-child(4) {
+  left: 50%;
+  top: 50%;
+}
+.dice-loader--6 .dice-loader__dot {
+  left: 25%;
+  top: 25%;
+}
+.dice-loader--6 .dice-loader__dot:nth-child(1) {
+  left: 75%;
+  top: 25%;
+}
+.dice-loader--6 .dice-loader__dot:nth-child(2) {
+  left: 25%;
+  top: 75%;
+}
+.dice-loader--6 .dice-loader__dot:nth-child(3) {
+  left: 75%;
+  top: 75%;
+}
+.dice-loader--6 .dice-loader__dot:nth-child(4) {
+  left: 25%;
+  top: 50%;
+}
+.dice-loader--6 .dice-loader__dot:nth-child(5) {
+  left: 75%;
+  top: 50%;
+}
+</style>

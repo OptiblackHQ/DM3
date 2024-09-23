@@ -1,0 +1,224 @@
+<div id="container">
+    <div id="title">
+        <h1 id="globalConfig">App Info</h1>
+        <span id="isGood" class="invisible">✅</span>
+        <span id="isBad" class="invisible">🚫</span>
+    </div>
+    <label>app name:</label><input type="text" placeholder="meTube" id="appName" />
+    <br />
+    <div id="options">
+        <div class="leftSide">
+            <label>platforms:</label>
+            <div id="platforms" class="toggles">
+                <div>
+                    <span class="label" id="webLabel">Web</span>
+                    <label class="switch">
+                        <input type="checkbox" id="web" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div>
+                    <span class="label" id="iosLabel">iOS</span>
+                    <label class="switch">
+                        <input type="checkbox" id="ios">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <div>
+                    <span class="label" id="androidLabel">Android</span>
+                    <label class="switch">
+                        <input type="checkbox" id="android">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="rightSide">
+            <label>user profiles:</label>
+            <div class="toggles">
+                <span class="label" id="profilesLabel">known users</span>
+                <label class="switch">
+                    <input type="checkbox" id="includeProfiles" checked>
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <br />
+    <label>what is the PRIMARY use case for mixpanel?</label>
+    <div id="dropdown">
+        <select name="useCase" id="useCase">
+            <option value="none">------</option>
+            <option value="funnels">Funnel Optimization</option>
+            <option value="segmentation">Slice and Dice Segmentation</option>
+            <option value="crossplatform">Cross Platform or 360° view</option>
+            <option value="retention">Retention or Churn</option>
+            <option value="journeys">Flows or Journeys</option>
+            <option value="journeys">Experiment or A/B Test Analysis</option>
+        </select> <span id="thumbsup" class="invisible">👍</span>
+    </div>
+    <span id="pointer" class="invisible">👆</span>
+</div>
+
+
+
+
+
+</div>
+
+<style>
+    #pointer {
+        font-size: 42px;
+        margin-top: 4px;
+    }
+
+    .invalid {
+        background-color: var(--highlightText);
+    }
+
+    .valid {
+        background-color: var(--lumo-success-color-50pct);
+
+    }
+
+    .invisible {
+        display: none;
+    }
+
+    #useCase {
+        font-size: 18px;
+    }
+
+    #options {
+        display: flex
+    }
+
+    .leftSide {
+        float: left;
+    }
+
+    .rightSide {
+        float: right;
+        margin-left: 6%;
+    }
+
+    label {
+        color: var(--altColor);
+        font-size: 20px;
+    }
+
+    #dropdown {
+        margin-top: 0.22vw;
+    }
+
+    .toggles {
+        display: flex;
+        margin-top: 10px
+    }
+
+    #title {
+        margin-top: 1%;
+        margin-bottom: 8px;
+    }
+
+    #container {
+        /* top: 140px; */
+        position: relative;
+        /* padding-left: 4vw; */
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 20px;
+        /* margin: auto auto; */
+        align-content: center;
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        color: var(--primary);
+        font-size: 25px;
+        display: inline;
+        padding-right: 23px;
+    }
+
+    input {
+        width: 45vw;
+        border-radius: var(--lumo-border-radius);
+        background-color: var(--lumo-contrast-10pct);
+        padding: 0 calc(0.375em + var(--lumo-border-radius) / 4 - 1px);
+        font-weight: 500;
+        line-height: 3;
+        position: relative;
+        cursor: text;
+        box-sizing: border-box;
+        border: none;
+        font-size: 14px;
+    }
+
+    /* SLIDER toggle */
+
+    /* The switch - the box around the slider */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 19px;
+        margin-left: 1%;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 11px;
+        width: 11px;
+        left: 3px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: var(--primary);
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked+.slider:before {
+        -webkit-transform: translateX(20px);
+        -ms-transform: translateX(20px);
+        transform: translateX(20px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+</style>

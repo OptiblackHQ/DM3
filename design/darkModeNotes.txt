@@ -1,0 +1,6 @@
+notes:
+
+regex for explicitly state colors
+#(([0-9a-fA-F]{2}){3}|([0-9a-fA-F]){3})
+in ./ui
+exlude *.js

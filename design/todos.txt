@@ -1,0 +1,56 @@
+---------
+TO DOs: |
+---------
+
+include the group's distinct_id on the user profile (for all groups that they are in)
+
+
+
+X REFRESH SHOULD JUST RESSURECT EVERYONE
+
+
+front end
+----------
+
+	global props?
+	templates!
+	hotkeys on prop values + super props
+	make the run button disappear for a while so they don't click it twice
+	loading a dungeon should load prop values
+	date prop type
+
+
+	BUG - unfilled out group ends up in payload	
+	
+
+
+nice to have:
+
+	default props toggle on random events
+	per super prop chaos facotr + conversion
+
+
+
+
+back end
+---------
+
+- $created should be a default user/group prop
+- certain events should not get group props
+- no users should have no events
+- more likely to preform events closer together as we approach 'end date'
+- 'refresh data' function
+- profiles should be its own module
+- random events
+- better retention (chance to come back!)
+- separate date elapsed & churn checks
+- more reliable data import
+	- limit conconcurrent connections
+- TESTS!
+
+
+
+ nice to have:
+
+  explicit /refresh
+  progress bars on events sending + profiles

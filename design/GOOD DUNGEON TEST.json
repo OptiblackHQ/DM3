@@ -1,0 +1,267 @@
+﻿{
+  "config": {
+    "name": "TEST",
+    "token": "2bdae89b199713391556a0d2601367c3",
+    "secret": "37a0da069e2b50928c7cfa7f03b24ba3",
+    "seed": "waha",
+    "size": "small",
+    "algo": "steadyGrowth",
+    "startDate": "2021-03-01",
+    "endDate": "2021-03-24"
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "100",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "COHORT",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": false,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": false,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 17,
+          "dailyChance": 76
+        },
+        "events": [
+          {
+            "eventName": "all types",
+            "properties": [
+              {
+                "propName": "zings",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "foo",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "bar",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "baz",
+                    "frequency": "25"
+                  }
+                ]
+              },
+              {
+                "propName": "zums",
+                "dataType": "number",
+                "values": {
+                  "min": 1,
+                  "max": 100,
+                  "median": "51",
+                  "allowDecimals": false
+                }
+              },
+              {
+                "propName": "zits",
+                "dataType": "list",
+                "values": [
+                  {
+                    "value": "qux",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "mux",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "dux",
+                    "frequency": "25"
+                  }
+                ],
+                "medianListSize": 1
+              },
+              {
+                "propName": "zools",
+                "dataType": "bool",
+                "values": [
+                  {
+                    "value": "true",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "false",
+                    "frequency": "25"
+                  }
+                ]
+              },
+              {
+                "propName": "zates",
+                "dataType": "date",
+                "values": {
+                  "first": "2020-01-01",
+                  "last": "2021-01-01",
+                  "middle": "2020-07-02"
+                }
+              }
+            ]
+          },
+          {
+            "eventName": "all types dupe",
+            "properties": [
+              {
+                "propName": "zings",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "foo",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "bar",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "baz",
+                    "frequency": "25"
+                  }
+                ]
+              },
+              {
+                "propName": "zums",
+                "dataType": "number",
+                "values": {
+                  "min": 1,
+                  "max": 100,
+                  "median": "51",
+                  "allowDecimals": false
+                }
+              },
+              {
+                "propName": "zits",
+                "dataType": "list",
+                "values": [
+                  {
+                    "value": "qux",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "mux",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "dux",
+                    "frequency": "25"
+                  }
+                ],
+                "medianListSize": 3
+              },
+              {
+                "propName": "zools",
+                "dataType": "bool",
+                "values": [
+                  {
+                    "value": "true",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "false",
+                    "frequency": "25"
+                  }
+                ]
+              },
+              {
+                "propName": "zates",
+                "dataType": "date",
+                "values": {
+                  "first": "2020-01-01",
+                  "last": "2021-01-01",
+                  "middle": "2020-07-02"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "foo",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "dude",
+              "frequency": "25"
+            },
+            {
+              "value": "man",
+              "frequency": "25"
+            },
+            {
+              "value": "bro",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "bar",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 100,
+            "median": "51",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "baz",
+          "dataType": "list",
+          "values": [
+            {
+              "value": "list",
+              "frequency": "25"
+            },
+            {
+              "value": "of",
+              "frequency": "25"
+            },
+            {
+              "value": "things",
+              "frequency": "25"
+            },
+            {
+              "value": "kinda",
+              "frequency": "25"
+            }
+          ],
+          "medianListSize": 4
+        },
+        {
+          "propName": "qux",
+          "dataType": "bool",
+          "values": [
+            {
+              "value": "true",
+              "frequency": "25"
+            },
+            {
+              "value": "false",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "dux",
+          "dataType": "date",
+          "values": {
+            "first": "2021-03-01",
+            "last": "2021-04-02",
+            "middle": "2021-03-17"
+          }
+        }
+      ]
+    }
+  ]
+}

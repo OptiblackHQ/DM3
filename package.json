@@ -1,0 +1,48 @@
+{
+  "name": "dungeonmasterthree",
+  "private": true,
+  "scripts": {
+    "prod": "NODE_ENV=production PORT=8080 node ./bin/www",
+    "start": "cross-env NODE_ENV=local node --max-old-space-size=4096 ./bin/www",
+    "dev": "NODE_ENV=dev nodemon --inspect --ignore ./dungeonDatasets/ ./bin/www",
+    "prune": "rm -rf ./dungeonDatasets/*",
+    "test": "jest --watchAll"
+  },
+  "dependencies": {
+    "chance": "^1.1.7",
+    "cookie-parser": "~1.4.4",
+    "cross-env": "^7.0.3",
+    "dayjs": "^1.10.4",
+    "debug": "~2.6.9",
+    "express": "~4.16.1",
+    "graceful-fs": "^4.2.6",
+    "js-base64": "^3.6.0",
+    "jsforce": "^1.11.0",
+    "mixpanel": "^0.13.0",
+    "morgan": "~1.9.1",
+    "node-fetch": "^2.6.1",
+    "p-limit": "^2.3.0",
+    "serve-index": "^1.9.1",
+    "underscore": "^1.12.0"
+  },
+  "devDependencies": {
+    "jest": "^26.6.3",
+    "nodemon": "^2.0.6",
+    "puppeteer": "^10.0.0"
+  },
+  "jshintConfig": {
+    "esversion": 9,
+    "devel": true,
+    "browser": true,
+    "lastsemic": true,
+    "validthis": true,
+    "strict": false,
+    "white": false,
+    "unused": false,
+    "loopfunc": true,
+    "globals": {
+      "customElements": true,
+      "dm": true
+    }
+  }
+}

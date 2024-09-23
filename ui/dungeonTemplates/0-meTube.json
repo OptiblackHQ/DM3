@@ -1,0 +1,2663 @@
+{
+  "config": {
+    "name": "",
+    "token": "",
+    "secret": "",
+    "seed": "it's me... metube... not youtube. metube.",
+    "size": "medium",
+    "algo": "predictablePolly"
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "100",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "Casual Watcher",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 18,
+          "dailyChance": 97
+        },
+        "events": [
+          {
+            "eventName": "channel subscribe",
+            "properties": [
+              {
+                "propName": "category",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "foo",
+                    "frequency": "44"
+                  },
+                  {
+                    "value": "bar",
+                    "frequency": "89"
+                  },
+                  {
+                    "value": "baz",
+                    "frequency": "58"
+                  },
+                  {
+                    "value": "qux",
+                    "frequency": "51"
+                  },
+                  {
+                    "value": "corge",
+                    "frequency": "45"
+                  },
+                  {
+                    "value": "grault",
+                    "frequency": "28"
+                  },
+                  {
+                    "value": "garply",
+                    "frequency": "79"
+                  },
+                  {
+                    "value": "waldo",
+                    "frequency": "5"
+                  },
+                  {
+                    "value": "fred",
+                    "frequency": "34"
+                  },
+                  {
+                    "value": "plugh",
+                    "frequency": "37"
+                  },
+                  {
+                    "value": "xyzzy",
+                    "frequency": "97"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "eventName": "app open"
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "plan",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "red",
+              "frequency": "22"
+            },
+            {
+              "value": "blue",
+              "frequency": "52"
+            },
+            {
+              "value": "gold",
+              "frequency": "77"
+            },
+            {
+              "value": "silver",
+              "frequency": "81"
+            },
+            {
+              "value": "purple",
+              "frequency": "72"
+            }
+          ]
+        },
+        {
+          "propName": "user settings",
+          "dataType": "list",
+          "values": [
+            {
+              "value": "1080p",
+              "frequency": "25"
+            },
+            {
+              "value": "autoplay",
+              "frequency": "25"
+            },
+            {
+              "value": "2FA",
+              "frequency": "25"
+            },
+            {
+              "value": "transcripts on",
+              "frequency": "25"
+            },
+            {
+              "value": "",
+              "frequency": "25"
+            }
+          ],
+          "medianListSize": 4
+        },
+        {
+          "propName": "primary platform",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Web",
+              "frequency": "100"
+            },
+            {
+              "value": "Mobile Web",
+              "frequency": "95"
+            },
+            {
+              "value": "Native (Android)",
+              "frequency": "91"
+            },
+            {
+              "value": "Native (iOS)",
+              "frequency": "11"
+            },
+            {
+              "value": "Native (Desktop)",
+              "frequency": "28"
+            },
+            {
+              "value": "IoT",
+              "frequency": "58"
+            }
+          ]
+        },
+        {
+          "propName": "lifetime value ($USD)",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 5000,
+            "median": "2472",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "age",
+          "dataType": "number",
+          "values": {
+            "min": 16,
+            "max": 66,
+            "median": "27",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "46",
+            "chaosRate": "32",
+            "isFirstTime": true,
+            "flowName": "aquire 🐣"
+          },
+          "events": [
+            {
+              "eventName": "app open"
+            },
+            {
+              "eventName": "sign up"
+            },
+            {
+              "eventName": "channel subscribe",
+              "properties": [
+                {
+                  "propName": "category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "foo",
+                      "frequency": "44"
+                    },
+                    {
+                      "value": "bar",
+                      "frequency": "89"
+                    },
+                    {
+                      "value": "baz",
+                      "frequency": "58"
+                    },
+                    {
+                      "value": "qux",
+                      "frequency": "51"
+                    },
+                    {
+                      "value": "corge",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "grault",
+                      "frequency": "28"
+                    },
+                    {
+                      "value": "garply",
+                      "frequency": "79"
+                    },
+                    {
+                      "value": "waldo",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "fred",
+                      "frequency": "34"
+                    },
+                    {
+                      "value": "plugh",
+                      "frequency": "37"
+                    },
+                    {
+                      "value": "xyzzy",
+                      "frequency": "97"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "binge 👨‍💻"
+          },
+          "events": [
+            {
+              "eventName": "watch video",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "62"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "88"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "53"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "80"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "37"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "65"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "73"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "64"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "42"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "80"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "11"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "52"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "49"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "17"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "15"
+                    }
+                  ],
+                  "medianListSize": 5
+                },
+                {
+                  "propName": "% watched",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 100,
+                    "median": "16",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "foo",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "bar",
+                      "frequency": "96"
+                    },
+                    {
+                      "value": "baz",
+                      "frequency": "41"
+                    },
+                    {
+                      "value": "qux",
+                      "frequency": "99"
+                    },
+                    {
+                      "value": "corge",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "grault",
+                      "frequency": "48"
+                    },
+                    {
+                      "value": "garply",
+                      "frequency": "92"
+                    },
+                    {
+                      "value": "waldo",
+                      "frequency": "73"
+                    },
+                    {
+                      "value": "fred",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "plugh",
+                      "frequency": "47"
+                    },
+                    {
+                      "value": "xyzzy",
+                      "frequency": "73"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "watch video",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "88"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "75"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "91"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "87"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "93"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "38"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "57"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "19"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "80"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "38"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "2"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "9"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "95"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "22"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "72"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "19"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "98"
+                    }
+                  ],
+                  "medianListSize": 7
+                },
+                {
+                  "propName": "% watched",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 100,
+                    "median": "32",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "foo",
+                      "frequency": "79"
+                    },
+                    {
+                      "value": "bar",
+                      "frequency": "96"
+                    },
+                    {
+                      "value": "baz",
+                      "frequency": "94"
+                    },
+                    {
+                      "value": "qux",
+                      "frequency": "64"
+                    },
+                    {
+                      "value": "corge",
+                      "frequency": "12"
+                    },
+                    {
+                      "value": "grault",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "garply",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "waldo",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "fred",
+                      "frequency": "91"
+                    },
+                    {
+                      "value": "plugh",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "xyzzy",
+                      "frequency": "42"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "watch video",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "80"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "2"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "67"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "3"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "84"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "68"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "47"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "93"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "67"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "34"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "98"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "100"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "34"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "95"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "85"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "86"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "68"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "27"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "70"
+                    }
+                  ],
+                  "medianListSize": 13
+                },
+                {
+                  "propName": "% watched",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 100,
+                    "median": "12",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "foo",
+                      "frequency": "81"
+                    },
+                    {
+                      "value": "bar",
+                      "frequency": "81"
+                    },
+                    {
+                      "value": "baz",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "qux",
+                      "frequency": "57"
+                    },
+                    {
+                      "value": "corge",
+                      "frequency": "87"
+                    },
+                    {
+                      "value": "grault",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "garply",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "waldo",
+                      "frequency": "69"
+                    },
+                    {
+                      "value": "fred",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "plugh",
+                      "frequency": "88"
+                    },
+                    {
+                      "value": "xyzzy",
+                      "frequency": "39"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "like",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "55"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "41"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "89"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "48"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "52"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "1"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "96"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "69"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "28"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "59"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "90"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "69"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "98"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "53"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "31"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "47"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "44"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "95"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "82"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "36"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "watch video",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "41"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "31"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "53"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "52"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "94"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "48"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "51"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "12"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "54"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "44"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "81"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "12"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "4"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "97"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "6"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "49"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "87"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "56"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "20"
+                    }
+                  ],
+                  "medianListSize": 10
+                },
+                {
+                  "propName": "% watched",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 100,
+                    "median": "77",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "foo",
+                      "frequency": "27"
+                    },
+                    {
+                      "value": "bar",
+                      "frequency": "76"
+                    },
+                    {
+                      "value": "baz",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "qux",
+                      "frequency": "68"
+                    },
+                    {
+                      "value": "corge",
+                      "frequency": "60"
+                    },
+                    {
+                      "value": "grault",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "garply",
+                      "frequency": "9"
+                    },
+                    {
+                      "value": "waldo",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "fred",
+                      "frequency": "74"
+                    },
+                    {
+                      "value": "plugh",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "xyzzy",
+                      "frequency": "81"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "dislike",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "30"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "28"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "11"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "17"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "66"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "62"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "1"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "72"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "73"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "19"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "66"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "59"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "64"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "64"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "19"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "70"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "45"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "buy 💰"
+          },
+          "events": [
+            {
+              "eventName": "watch video",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "93"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "73"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "47"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "81"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "89"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "53"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "71"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "97"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "11"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "30"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "9"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "73"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "1"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "53"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "43"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "70"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "99"
+                    }
+                  ],
+                  "medianListSize": 13
+                },
+                {
+                  "propName": "% watched",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 100,
+                    "median": "20",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "foo",
+                      "frequency": "76"
+                    },
+                    {
+                      "value": "bar",
+                      "frequency": "9"
+                    },
+                    {
+                      "value": "baz",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "qux",
+                      "frequency": "83"
+                    },
+                    {
+                      "value": "corge",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "grault",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "garply",
+                      "frequency": "74"
+                    },
+                    {
+                      "value": "waldo",
+                      "frequency": "19"
+                    },
+                    {
+                      "value": "fred",
+                      "frequency": "79"
+                    },
+                    {
+                      "value": "plugh",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "xyzzy",
+                      "frequency": "98"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "like",
+              "properties": [
+                {
+                  "propName": "#hashtags",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "#AK",
+                      "frequency": "94"
+                    },
+                    {
+                      "value": "#bitcoin",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "#cureForMiley",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "#faceValue",
+                      "frequency": "52"
+                    },
+                    {
+                      "value": "#blm",
+                      "frequency": "72"
+                    },
+                    {
+                      "value": "#fwiw",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "#inappropriateFuneralSongs",
+                      "frequency": "71"
+                    },
+                    {
+                      "value": "#jurassicPork",
+                      "frequency": "83"
+                    },
+                    {
+                      "value": "#lolCats",
+                      "frequency": "92"
+                    },
+                    {
+                      "value": "#wheatForSheep",
+                      "frequency": "73"
+                    },
+                    {
+                      "value": "#momTexts",
+                      "frequency": "84"
+                    },
+                    {
+                      "value": "#myWeirdGymStory",
+                      "frequency": "71"
+                    },
+                    {
+                      "value": "#poppy",
+                      "frequency": "52"
+                    },
+                    {
+                      "value": "#resist",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "#tbt",
+                      "frequency": "59"
+                    },
+                    {
+                      "value": "#wilson",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "#worstGiftEver",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "#yolo",
+                      "frequency": "69"
+                    },
+                    {
+                      "value": "#phish",
+                      "frequency": "47"
+                    },
+                    {
+                      "value": "#crypto",
+                      "frequency": "74"
+                    },
+                    {
+                      "value": "#memes",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "#wrongMovie",
+                      "frequency": "96"
+                    },
+                    {
+                      "value": "#careerEndingTwitterTypos",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "#twoThingsThatDontMix",
+                      "frequency": "56"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "purchase",
+              "properties": [
+                {
+                  "propName": "product",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "red",
+                      "frequency": "22"
+                    },
+                    {
+                      "value": "blue",
+                      "frequency": "52"
+                    },
+                    {
+                      "value": "gold",
+                      "frequency": "77"
+                    },
+                    {
+                      "value": "silver",
+                      "frequency": "81"
+                    },
+                    {
+                      "value": "purple",
+                      "frequency": "72"
+                    }
+                  ]
+                },
+                {
+                  "propName": "value ($USD)",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 50,
+                    "median": "26",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "5",
+            "chaosRate": "62",
+            "isFirstTime": false,
+            "flowName": "ads 💸"
+          },
+          "events": [
+            {
+              "eventName": "ad impression"
+            },
+            {
+              "eventName": "ad click"
+            },
+            {
+              "eventName": "ad conversion"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "advertiser",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Mixpanel",
+                  "frequency": "67"
+                },
+                {
+                  "value": "Salesforce",
+                  "frequency": "44"
+                },
+                {
+                  "value": "Coinbase",
+                  "frequency": "42"
+                },
+                {
+                  "value": "Squarespace",
+                  "frequency": "11"
+                },
+                {
+                  "value": "Dropbox",
+                  "frequency": "11"
+                },
+                {
+                  "value": "Segment",
+                  "frequency": "35"
+                },
+                {
+                  "value": "Google",
+                  "frequency": "36"
+                },
+                {
+                  "value": "Amazon",
+                  "frequency": "33"
+                },
+                {
+                  "value": "Nvidia",
+                  "frequency": "26"
+                },
+                {
+                  "value": "Samsung",
+                  "frequency": "13"
+                },
+                {
+                  "value": "Alibaba",
+                  "frequency": "87"
+                },
+                {
+                  "value": "Facebook",
+                  "frequency": "97"
+                },
+                {
+                  "value": "Microsoft",
+                  "frequency": "5"
+                },
+                {
+                  "value": "Twitter",
+                  "frequency": "28"
+                },
+                {
+                  "value": "Walmart",
+                  "frequency": "81"
+                },
+                {
+                  "value": "Exxon Mobil",
+                  "frequency": "70"
+                },
+                {
+                  "value": "Apple",
+                  "frequency": "36"
+                },
+                {
+                  "value": "Berkshire Hathaway",
+                  "frequency": "7"
+                },
+                {
+                  "value": "Amazon.com",
+                  "frequency": "92"
+                },
+                {
+                  "value": "United Health Group",
+                  "frequency": "99"
+                },
+                {
+                  "value": "McKesson",
+                  "frequency": "96"
+                },
+                {
+                  "value": "CVS Health",
+                  "frequency": "31"
+                },
+                {
+                  "value": "AT&amp;T",
+                  "frequency": "90"
+                },
+                {
+                  "value": "Amerisource Bergen",
+                  "frequency": "60"
+                },
+                {
+                  "value": "Chevron",
+                  "frequency": "75"
+                },
+                {
+                  "value": "Ford Motor",
+                  "frequency": "50"
+                },
+                {
+                  "value": "General Motors",
+                  "frequency": "11"
+                },
+                {
+                  "value": "Costco Wholesale",
+                  "frequency": "17"
+                },
+                {
+                  "value": "Alphabet",
+                  "frequency": "62"
+                },
+                {
+                  "value": "Cardinal Health",
+                  "frequency": "73"
+                },
+                {
+                  "value": "Walgreens Boots Alliance",
+                  "frequency": "2"
+                },
+                {
+                  "value": "JPMorgan Chase",
+                  "frequency": "72"
+                },
+                {
+                  "value": "Verizon Communications",
+                  "frequency": "64"
+                },
+                {
+                  "value": "Kroger",
+                  "frequency": "86"
+                },
+                {
+                  "value": "General Electric",
+                  "frequency": "52"
+                },
+                {
+                  "value": "Fannie Mae",
+                  "frequency": "36"
+                },
+                {
+                  "value": "Phillips 66",
+                  "frequency": "82"
+                },
+                {
+                  "value": "Valero Energy",
+                  "frequency": "62"
+                },
+                {
+                  "value": "Bank of America",
+                  "frequency": "39"
+                },
+                {
+                  "value": "Home Depot",
+                  "frequency": "53"
+                },
+                {
+                  "value": "Boeing",
+                  "frequency": "40"
+                },
+                {
+                  "value": "Wells Fargo",
+                  "frequency": "26"
+                },
+                {
+                  "value": "Citigroup",
+                  "frequency": "6"
+                },
+                {
+                  "value": "Marathon Petroleum",
+                  "frequency": "99"
+                },
+                {
+                  "value": "Comcast",
+                  "frequency": "97"
+                },
+                {
+                  "value": "Anthem",
+                  "frequency": "98"
+                },
+                {
+                  "value": "Dell Technologies",
+                  "frequency": "28"
+                },
+                {
+                  "value": "DuPont de Nemours",
+                  "frequency": "42"
+                },
+                {
+                  "value": "State Farm Insurance",
+                  "frequency": "21"
+                },
+                {
+                  "value": "Johnson &amp; Johnson",
+                  "frequency": "56"
+                },
+                {
+                  "value": "IBM",
+                  "frequency": "3"
+                },
+                {
+                  "value": "Target",
+                  "frequency": "85"
+                },
+                {
+                  "value": "Freddie Mac",
+                  "frequency": "70"
+                },
+                {
+                  "value": "United Parcel Service",
+                  "frequency": "8"
+                },
+                {
+                  "value": "Lowe's",
+                  "frequency": "23"
+                },
+                {
+                  "value": "MetLife",
+                  "frequency": "29"
+                },
+                {
+                  "value": "Procter &amp; Gamble",
+                  "frequency": "54"
+                },
+                {
+                  "value": "United Technologies",
+                  "frequency": "92"
+                },
+                {
+                  "value": "FedEx",
+                  "frequency": "69"
+                },
+                {
+                  "value": "PepsiCo",
+                  "frequency": "28"
+                },
+                {
+                  "value": "Archer Daniels Midland",
+                  "frequency": "52"
+                },
+                {
+                  "value": "Prudential Financial",
+                  "frequency": "81"
+                },
+                {
+                  "value": "Centene",
+                  "frequency": "15"
+                },
+                {
+                  "value": "Albertsons",
+                  "frequency": "81"
+                },
+                {
+                  "value": "Walt Disney",
+                  "frequency": "31"
+                },
+                {
+                  "value": "Sysco",
+                  "frequency": "8"
+                },
+                {
+                  "value": "HP",
+                  "frequency": "58"
+                },
+                {
+                  "value": "Humana",
+                  "frequency": "21"
+                },
+                {
+                  "value": "Facebook",
+                  "frequency": "77"
+                },
+                {
+                  "value": "Caterpillar",
+                  "frequency": "63"
+                },
+                {
+                  "value": "Energy Transfer",
+                  "frequency": "73"
+                },
+                {
+                  "value": "Lockheed Martin",
+                  "frequency": "46"
+                },
+                {
+                  "value": "Pfizer",
+                  "frequency": "52"
+                },
+                {
+                  "value": "Goldman Sachs Group",
+                  "frequency": "98"
+                },
+                {
+                  "value": "Morgan Stanley",
+                  "frequency": "85"
+                },
+                {
+                  "value": "Cisco Systems",
+                  "frequency": "22"
+                },
+                {
+                  "value": "Cigna",
+                  "frequency": "40"
+                },
+                {
+                  "value": "AIG",
+                  "frequency": "13"
+                },
+                {
+                  "value": "HCA Healthcare",
+                  "frequency": "98"
+                },
+                {
+                  "value": "American Airlines Group",
+                  "frequency": "74"
+                },
+                {
+                  "value": "Delta Air Lines",
+                  "frequency": "91"
+                },
+                {
+                  "value": "Charter Communications",
+                  "frequency": "47"
+                },
+                {
+                  "value": "New York Life Insurance",
+                  "frequency": "5"
+                },
+                {
+                  "value": "American Express",
+                  "frequency": "48"
+                },
+                {
+                  "value": "Nationwide",
+                  "frequency": "90"
+                },
+                {
+                  "value": "Best Buy",
+                  "frequency": "32"
+                },
+                {
+                  "value": "Liberty Mutual Insurance Group",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Merck",
+                  "frequency": "74"
+                },
+                {
+                  "value": "Honeywell International",
+                  "frequency": "9"
+                },
+                {
+                  "value": "United Continental Holdings",
+                  "frequency": "32"
+                },
+                {
+                  "value": "TIAA",
+                  "frequency": "83"
+                },
+                {
+                  "value": "Tyson Foods",
+                  "frequency": "5"
+                },
+                {
+                  "value": "Oracle",
+                  "frequency": "93"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventPool": {
+    "events": [
+      {
+        "eventName": "watch video",
+        "properties": [
+          {
+            "propName": "#hashtags",
+            "dataType": "list",
+            "values": [
+              {
+                "value": "#AK",
+                "frequency": "63"
+              },
+              {
+                "value": "#bitcoin",
+                "frequency": "15"
+              },
+              {
+                "value": "#cureForMiley",
+                "frequency": "92"
+              },
+              {
+                "value": "#faceValue",
+                "frequency": "55"
+              },
+              {
+                "value": "#blm",
+                "frequency": "49"
+              },
+              {
+                "value": "#fwiw",
+                "frequency": "28"
+              },
+              {
+                "value": "#inappropriateFuneralSongs",
+                "frequency": "68"
+              },
+              {
+                "value": "#jurassicPork",
+                "frequency": "96"
+              },
+              {
+                "value": "#lolCats",
+                "frequency": "63"
+              },
+              {
+                "value": "#wheatForSheep",
+                "frequency": "77"
+              },
+              {
+                "value": "#momTexts",
+                "frequency": "12"
+              },
+              {
+                "value": "#myWeirdGymStory",
+                "frequency": "97"
+              },
+              {
+                "value": "#poppy",
+                "frequency": "50"
+              },
+              {
+                "value": "#resist",
+                "frequency": "2"
+              },
+              {
+                "value": "#tbt",
+                "frequency": "66"
+              },
+              {
+                "value": "#wilson",
+                "frequency": "33"
+              },
+              {
+                "value": "#worstGiftEver",
+                "frequency": "84"
+              },
+              {
+                "value": "#yolo",
+                "frequency": "18"
+              },
+              {
+                "value": "#phish",
+                "frequency": "100"
+              },
+              {
+                "value": "#crypto",
+                "frequency": "60"
+              },
+              {
+                "value": "#memes",
+                "frequency": "97"
+              },
+              {
+                "value": "#wrongMovie",
+                "frequency": "47"
+              },
+              {
+                "value": "#careerEndingTwitterTypos",
+                "frequency": "77"
+              },
+              {
+                "value": "#twoThingsThatDontMix",
+                "frequency": "83"
+              }
+            ],
+            "medianListSize": 2
+          },
+          {
+            "propName": "% watched",
+            "dataType": "number",
+            "values": {
+              "min": 2,
+              "max": 100,
+              "median": "28",
+              "allowDecimals": false
+            }
+          },
+          {
+            "propName": "category",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "foo",
+                "frequency": "54"
+              },
+              {
+                "value": "bar",
+                "frequency": "29"
+              },
+              {
+                "value": "baz",
+                "frequency": "73"
+              },
+              {
+                "value": "qux",
+                "frequency": "19"
+              },
+              {
+                "value": "corge",
+                "frequency": "16"
+              },
+              {
+                "value": "grault",
+                "frequency": "76"
+              },
+              {
+                "value": "garply",
+                "frequency": "99"
+              },
+              {
+                "value": "waldo",
+                "frequency": "47"
+              },
+              {
+                "value": "fred",
+                "frequency": "97"
+              },
+              {
+                "value": "plugh",
+                "frequency": "7"
+              },
+              {
+                "value": "xyzzy",
+                "frequency": "32"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "sign up"
+      },
+      {
+        "eventName": "purchase",
+        "properties": [
+          {
+            "propName": "product",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "red",
+                "frequency": "22"
+              },
+              {
+                "value": "blue",
+                "frequency": "52"
+              },
+              {
+                "value": "gold",
+                "frequency": "77"
+              },
+              {
+                "value": "silver",
+                "frequency": "81"
+              },
+              {
+                "value": "purple",
+                "frequency": "72"
+              }
+            ]
+          },
+          {
+            "propName": "value ($USD)",
+            "dataType": "number",
+            "values": {
+              "min": 1,
+              "max": 50,
+              "median": "26",
+              "allowDecimals": false
+            }
+          }
+        ]
+      },
+      {
+        "eventName": "like",
+        "properties": [
+          {
+            "propName": "#hashtags",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "#AK",
+                "frequency": "94"
+              },
+              {
+                "value": "#bitcoin",
+                "frequency": "15"
+              },
+              {
+                "value": "#cureForMiley",
+                "frequency": "15"
+              },
+              {
+                "value": "#faceValue",
+                "frequency": "52"
+              },
+              {
+                "value": "#blm",
+                "frequency": "72"
+              },
+              {
+                "value": "#fwiw",
+                "frequency": "15"
+              },
+              {
+                "value": "#inappropriateFuneralSongs",
+                "frequency": "71"
+              },
+              {
+                "value": "#jurassicPork",
+                "frequency": "83"
+              },
+              {
+                "value": "#lolCats",
+                "frequency": "92"
+              },
+              {
+                "value": "#wheatForSheep",
+                "frequency": "73"
+              },
+              {
+                "value": "#momTexts",
+                "frequency": "84"
+              },
+              {
+                "value": "#myWeirdGymStory",
+                "frequency": "71"
+              },
+              {
+                "value": "#poppy",
+                "frequency": "52"
+              },
+              {
+                "value": "#resist",
+                "frequency": "50"
+              },
+              {
+                "value": "#tbt",
+                "frequency": "59"
+              },
+              {
+                "value": "#wilson",
+                "frequency": "29"
+              },
+              {
+                "value": "#worstGiftEver",
+                "frequency": "32"
+              },
+              {
+                "value": "#yolo",
+                "frequency": "69"
+              },
+              {
+                "value": "#phish",
+                "frequency": "47"
+              },
+              {
+                "value": "#crypto",
+                "frequency": "74"
+              },
+              {
+                "value": "#memes",
+                "frequency": "29"
+              },
+              {
+                "value": "#wrongMovie",
+                "frequency": "96"
+              },
+              {
+                "value": "#careerEndingTwitterTypos",
+                "frequency": "26"
+              },
+              {
+                "value": "#twoThingsThatDontMix",
+                "frequency": "56"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "dislike",
+        "properties": [
+          {
+            "propName": "#hashtags",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "#AK",
+                "frequency": "45"
+              },
+              {
+                "value": "#bitcoin",
+                "frequency": "46"
+              },
+              {
+                "value": "#cureForMiley",
+                "frequency": "91"
+              },
+              {
+                "value": "#faceValue",
+                "frequency": "18"
+              },
+              {
+                "value": "#blm",
+                "frequency": "64"
+              },
+              {
+                "value": "#fwiw",
+                "frequency": "83"
+              },
+              {
+                "value": "#inappropriateFuneralSongs",
+                "frequency": "77"
+              },
+              {
+                "value": "#jurassicPork",
+                "frequency": "31"
+              },
+              {
+                "value": "#lolCats",
+                "frequency": "55"
+              },
+              {
+                "value": "#wheatForSheep",
+                "frequency": "51"
+              },
+              {
+                "value": "#momTexts",
+                "frequency": "33"
+              },
+              {
+                "value": "#myWeirdGymStory",
+                "frequency": "95"
+              },
+              {
+                "value": "#poppy",
+                "frequency": "91"
+              },
+              {
+                "value": "#resist",
+                "frequency": "38"
+              },
+              {
+                "value": "#tbt",
+                "frequency": "99"
+              },
+              {
+                "value": "#wilson",
+                "frequency": "17"
+              },
+              {
+                "value": "#worstGiftEver",
+                "frequency": "64"
+              },
+              {
+                "value": "#yolo",
+                "frequency": "19"
+              },
+              {
+                "value": "#phish",
+                "frequency": "57"
+              },
+              {
+                "value": "#crypto",
+                "frequency": "52"
+              },
+              {
+                "value": "#memes",
+                "frequency": "73"
+              },
+              {
+                "value": "#wrongMovie",
+                "frequency": "5"
+              },
+              {
+                "value": "#careerEndingTwitterTypos",
+                "frequency": "80"
+              },
+              {
+                "value": "#twoThingsThatDontMix",
+                "frequency": "65"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "ad impression"
+      },
+      {
+        "eventName": "ad click"
+      },
+      {
+        "eventName": "create playlist"
+      },
+      {
+        "eventName": "channel subscribe",
+        "properties": [
+          {
+            "propName": "category",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "foo",
+                "frequency": "44"
+              },
+              {
+                "value": "bar",
+                "frequency": "89"
+              },
+              {
+                "value": "baz",
+                "frequency": "58"
+              },
+              {
+                "value": "qux",
+                "frequency": "51"
+              },
+              {
+                "value": "corge",
+                "frequency": "45"
+              },
+              {
+                "value": "grault",
+                "frequency": "28"
+              },
+              {
+                "value": "garply",
+                "frequency": "79"
+              },
+              {
+                "value": "waldo",
+                "frequency": "5"
+              },
+              {
+                "value": "fred",
+                "frequency": "34"
+              },
+              {
+                "value": "plugh",
+                "frequency": "37"
+              },
+              {
+                "value": "xyzzy",
+                "frequency": "97"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "comment",
+        "properties": [
+          {
+            "propName": "#hashtags",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "#AK",
+                "frequency": "11"
+              },
+              {
+                "value": "#bitcoin",
+                "frequency": "17"
+              },
+              {
+                "value": "#cureForMiley",
+                "frequency": "56"
+              },
+              {
+                "value": "#faceValue",
+                "frequency": "80"
+              },
+              {
+                "value": "#blm",
+                "frequency": "87"
+              },
+              {
+                "value": "#fwiw",
+                "frequency": "54"
+              },
+              {
+                "value": "#inappropriateFuneralSongs",
+                "frequency": "32"
+              },
+              {
+                "value": "#jurassicPork",
+                "frequency": "26"
+              },
+              {
+                "value": "#lolCats",
+                "frequency": "17"
+              },
+              {
+                "value": "#wheatForSheep",
+                "frequency": "92"
+              },
+              {
+                "value": "#momTexts",
+                "frequency": "3"
+              },
+              {
+                "value": "#myWeirdGymStory",
+                "frequency": "25"
+              },
+              {
+                "value": "#poppy",
+                "frequency": "76"
+              },
+              {
+                "value": "#resist",
+                "frequency": "85"
+              },
+              {
+                "value": "#tbt",
+                "frequency": "24"
+              },
+              {
+                "value": "#wilson",
+                "frequency": "2"
+              },
+              {
+                "value": "#worstGiftEver",
+                "frequency": "71"
+              },
+              {
+                "value": "#yolo",
+                "frequency": "62"
+              },
+              {
+                "value": "#phish",
+                "frequency": "43"
+              },
+              {
+                "value": "#crypto",
+                "frequency": "52"
+              },
+              {
+                "value": "#memes",
+                "frequency": "12"
+              },
+              {
+                "value": "#wrongMovie",
+                "frequency": "22"
+              },
+              {
+                "value": "#careerEndingTwitterTypos",
+                "frequency": "3"
+              },
+              {
+                "value": "#twoThingsThatDontMix",
+                "frequency": "11"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "upload video",
+        "properties": [
+          {
+            "propName": "#hashtags",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "#AK",
+                "frequency": "66"
+              },
+              {
+                "value": "#bitcoin",
+                "frequency": "100"
+              },
+              {
+                "value": "#cureForMiley",
+                "frequency": "80"
+              },
+              {
+                "value": "#faceValue",
+                "frequency": "77"
+              },
+              {
+                "value": "#blm",
+                "frequency": "16"
+              },
+              {
+                "value": "#fwiw",
+                "frequency": "7"
+              },
+              {
+                "value": "#inappropriateFuneralSongs",
+                "frequency": "71"
+              },
+              {
+                "value": "#jurassicPork",
+                "frequency": "7"
+              },
+              {
+                "value": "#lolCats",
+                "frequency": "52"
+              },
+              {
+                "value": "#wheatForSheep",
+                "frequency": "49"
+              },
+              {
+                "value": "#momTexts",
+                "frequency": "74"
+              },
+              {
+                "value": "#myWeirdGymStory",
+                "frequency": "84"
+              },
+              {
+                "value": "#poppy",
+                "frequency": "57"
+              },
+              {
+                "value": "#resist",
+                "frequency": "39"
+              },
+              {
+                "value": "#tbt",
+                "frequency": "68"
+              },
+              {
+                "value": "#wilson",
+                "frequency": "97"
+              },
+              {
+                "value": "#worstGiftEver",
+                "frequency": "7"
+              },
+              {
+                "value": "#yolo",
+                "frequency": "7"
+              },
+              {
+                "value": "#phish",
+                "frequency": "96"
+              },
+              {
+                "value": "#crypto",
+                "frequency": "90"
+              },
+              {
+                "value": "#memes",
+                "frequency": "94"
+              },
+              {
+                "value": "#wrongMovie",
+                "frequency": "60"
+              },
+              {
+                "value": "#careerEndingTwitterTypos",
+                "frequency": "79"
+              },
+              {
+                "value": "#twoThingsThatDontMix",
+                "frequency": "10"
+              }
+            ]
+          },
+          {
+            "propName": "category",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "foo",
+                "frequency": "10"
+              },
+              {
+                "value": "bar",
+                "frequency": "100"
+              },
+              {
+                "value": "baz",
+                "frequency": "68"
+              },
+              {
+                "value": "qux",
+                "frequency": "55"
+              },
+              {
+                "value": "corge",
+                "frequency": "16"
+              },
+              {
+                "value": "grault",
+                "frequency": "68"
+              },
+              {
+                "value": "garply",
+                "frequency": "80"
+              },
+              {
+                "value": "waldo",
+                "frequency": "43"
+              },
+              {
+                "value": "fred",
+                "frequency": "44"
+              },
+              {
+                "value": "plugh",
+                "frequency": "21"
+              },
+              {
+                "value": "xyzzy",
+                "frequency": "72"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "app open"
+      },
+      {
+        "eventName": "ad conversion"
+      }
+    ]
+  }
+}

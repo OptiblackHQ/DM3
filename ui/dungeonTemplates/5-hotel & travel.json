@@ -1,0 +1,3874 @@
+﻿{
+  "config": {
+    "name": "",
+    "token": "",
+    "secret": "",
+    "seed": "fly me a river",
+    "size": "small",
+    "algo": "predictablePolly",   
+    "serviceAcct": "",
+    "pass": ""
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "44",
+        "chaosRate": "30",
+        "chanceToChurnEveryDay": "26",
+        "chanceToBeSeenEveryDay": "71",
+        "cohortName": "Flight Bookers",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 21,
+          "dailyChance": 61
+        },
+        "events": [
+          {
+            "eventName": "Landing Page",
+            "properties": [
+              {
+                "propName": "variant",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "A",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "B",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "C",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "D",
+                    "frequency": "25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Number of Flights Searched",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 10,
+            "median": "6",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Number of Flights Booked",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 10,
+            "median": "6",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "28",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "Book Flight "
+          },
+          "events": [
+            {
+              "eventName": "Search for Flight",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Select Airline",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Apply Flight Filter",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Sort Flight Results",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Price Lowest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price Highest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Arrival",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Flight Details",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Price Lowest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price Highest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Arrival",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Deal",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Price Lowest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price Highest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Arrival",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Handoff Site",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "TripAir",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Kiwi.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "mytrip.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nomad",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Gotogate",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Flight Network",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Checkout Flight",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Price Lowest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price Highest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Arrival",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Handoff Site",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "TripAir",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Kiwi.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "mytrip.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nomad",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Gotogate",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Flight Network",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Promo Code Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 100,
+                    "max": 5000,
+                    "median": "2550",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Seats Left",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Date of Last Checkout",
+                  "dataType": "date",
+                  "values": {
+                    "first": "2021-04-20",
+                    "last": "2021-05-20",
+                    "middle": "2021-05-05"
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "Flight Type",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "One Way",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Round Trip",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Multi City",
+                  "frequency": "25"
+                }
+              ]
+            },
+            {
+              "propName": "Flight ID",
+              "dataType": "number",
+              "values": {
+                "min": 1,
+                "max": 100,
+                "median": "51",
+                "allowDecimals": false
+              }
+            },
+            {
+              "propName": "Payment Type",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Mastercard",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Visa",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Alipay",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Bank Transfer",
+                  "frequency": "25"
+                },
+                {
+                  "value": "American Express",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Bitcoin",
+                  "frequency": "25"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "Web Notif"
+          },
+          "events": [
+            {
+              "eventName": "Web Push Notification Sent"
+            },
+            {
+              "eventName": "Web Push Notification Opened"
+            },
+            {
+              "eventName": "Checkout Flight",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Price Lowest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price Highest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Arrival",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Handoff Site",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "TripAir",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Kiwi.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "mytrip.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nomad",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Gotogate",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Flight Network",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Promo Code Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 100,
+                    "max": 5000,
+                    "median": "2550",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Seats Left",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Date of Last Checkout",
+                  "dataType": "date",
+                  "values": {
+                    "first": "2021-04-20",
+                    "last": "2021-05-20",
+                    "middle": "2021-05-05"
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "push notif"
+          },
+          "events": [
+            {
+              "eventName": "Push Notification Sent"
+            },
+            {
+              "eventName": "Push Notification Opened"
+            },
+            {
+              "eventName": "Checkout Flight",
+              "properties": [
+                {
+                  "propName": "Direct City Only?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "78"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Adult Passengers",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 300,
+                    "median": "151",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Flight ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Cities",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Airline Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Singapore Airlines",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "JAL",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Korea Air",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Stops",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Direct",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "1 Stop",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "2+ Stops",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Price Settings",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Per Person",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Total Taxes",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Overnight Flights?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "No Long Stopovers?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Time",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Latest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Return",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Flight Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Price Lowest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price Highest",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Departure",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Earliest Arrival",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Handoff Site",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "TripAir",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "ANA",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Kiwi.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "mytrip.com",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nomad",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Gotogate",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Flight Network",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Promo Code Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 100,
+                    "max": 5000,
+                    "median": "2550",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Seats Left",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "51",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Date of Last Checkout",
+                  "dataType": "date",
+                  "values": {
+                    "first": "2021-04-20",
+                    "last": "2021-05-20",
+                    "middle": "2021-05-05"
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "92",
+        "chaosRate": "52",
+        "chanceToChurnEveryDay": "92",
+        "chanceToBeSeenEveryDay": "69",
+        "cohortName": "Hotel Bookers",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 30,
+          "dailyChance": 66
+        },
+        "events": [
+          {
+            "eventName": "Checkout Hotel Failure"
+          },
+          {
+            "eventName": "Landing Page",
+            "properties": [
+              {
+                "propName": "variant",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "A",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "B",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "C",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "D",
+                    "frequency": "25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Number of Hotels Searched",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 10,
+            "median": "6",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Number of Hotels Booked",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 10,
+            "median": "6",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "hotel booking"
+          },
+          "events": [
+            {
+              "eventName": "Search for Hotel",
+              "properties": [
+                {
+                  "propName": "Free Cancellations Selected?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Days in Advance",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Apply Hotel Filter"
+            },
+            {
+              "eventName": "Sort Hotel Results",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Hotel Details",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Select Hotel",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Rooms",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Guests",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Fill in Personal Information",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Rooms",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Guests",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Fill in Payment Details",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Rooms",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Guests",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Checkout Hotel ",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Rooms",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Guests",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Promo Code Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Date of Last Checkout",
+                  "dataType": "date",
+                  "values": {
+                    "first": "2021-04-20",
+                    "last": "2021-05-20",
+                    "middle": "2021-05-05"
+                  }
+                },
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "8",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Seats Left",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "Hotel ID",
+              "dataType": "number",
+              "values": {
+                "min": 1,
+                "max": 10,
+                "median": "6",
+                "allowDecimals": false
+              }
+            },
+            {
+              "propName": "Payment Type",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Mastercard",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Visa",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Alipay",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Bank Transfer",
+                  "frequency": "25"
+                },
+                {
+                  "value": "American Express",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Bitcoin",
+                  "frequency": "25"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "web push"
+          },
+          "events": [
+            {
+              "eventName": "Web Push Notification Sent"
+            },
+            {
+              "eventName": "Web Push Notification Opened"
+            },
+            {
+              "eventName": "Fill in Payment Details",
+              "properties": [
+                {
+                  "propName": "Hotel Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Guest Rating",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Distance",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Stars",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Price Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Best Discount",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Biggest Savings",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Guest Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "All Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Solo Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Business Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Family Travellers",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Couple",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Distance Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "City Centre",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Airport",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Hotel Stars Ratings Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Highest First",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest First",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Rooms",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Number of Guests",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "53",
+        "chaosRate": "74",
+        "chanceToChurnEveryDay": "6",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "Activity Bookers",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 38,
+          "dailyChance": 51
+        },
+        "events": [
+          {
+            "eventName": "Landing Page",
+            "properties": [
+              {
+                "propName": "variant",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "A",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "B",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "C",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "D",
+                    "frequency": "25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "activity booking"
+          },
+          "events": [
+            {
+              "eventName": "Search for Activities",
+              "properties": [
+                {
+                  "propName": "City",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Cairo",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Dubai",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Abu Dhabi",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Istanbul",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Tunis",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Singapore",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Kuala Lumpur",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Muscat",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Recommended City?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Sort Activities Results",
+              "properties": [
+                {
+                  "propName": "Activity Sorting Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Recommended",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Most Popular",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Lowest Price",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Highest Price",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Activity Detail",
+              "properties": [
+                {
+                  "propName": "Number of Reviews",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Select Number of Activity Tickets",
+              "properties": [
+                {
+                  "propName": "Number of Reviews",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Tickets Selected",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Fill in Personal Information",
+              "properties": [
+                {
+                  "propName": "Number of Reviews",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Tickets Selected",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Fill in Payment Details",
+              "properties": [
+                {
+                  "propName": "Number of Reviews",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Tickets Selected",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Checkout Activity",
+              "properties": [
+                {
+                  "propName": "Number of Reviews",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Number of Tickets Selected",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Payment Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Mastercard",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Visa",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Alipay",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "American Express",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bitcoin",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "Activity ID",
+              "dataType": "number",
+              "values": {
+                "min": 1,
+                "max": 10,
+                "median": "6",
+                "allowDecimals": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "41",
+        "chaosRate": "41",
+        "chanceToChurnEveryDay": "36",
+        "chanceToBeSeenEveryDay": "46",
+        "cohortName": "Multiple Bookings",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 10,
+          "dailyChance": 96
+        },
+        "events": [
+          {
+            "eventName": "Landing Page",
+            "properties": [
+              {
+                "propName": "variant",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "A",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "B",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "C",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "D",
+                    "frequency": "25"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "Multiple Bookings"
+          },
+          "events": [
+            {
+              "eventName": "Checkout Hotel"
+            },
+            {
+              "eventName": "Checkout Flights"
+            },
+            {
+              "eventName": "Checkout Activity"
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    }
+  ],
+  "eventPool": {
+    "events": [
+      {
+        "eventName": "Landing Page",
+        "properties": [
+          {
+            "propName": "variant",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "A",
+                "frequency": "25"
+              },
+              {
+                "value": "B",
+                "frequency": "25"
+              },
+              {
+                "value": "C",
+                "frequency": "25"
+              },
+              {
+                "value": "D",
+                "frequency": "25"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

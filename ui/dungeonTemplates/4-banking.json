@@ -1,0 +1,384 @@
+﻿{
+  "config": {
+    "name": "",
+    "token": "",
+    "secret": "",
+    "seed": "all the monies",
+    "size": "small",
+    "algo": "predictablePolly",    
+    "serviceAcct": "",
+    "pass": ""
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "50",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "Customers",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 7,
+          "dailyChance": 87
+        },
+        "events": [
+          {
+            "eventName": "App Open"
+          },
+          {
+            "eventName": "Check Balance"
+          },
+          {
+            "eventName": "Request Support"
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Wallet Cash Balance",
+          "dataType": "number",
+          "values": {
+            "min": 500,
+            "max": 10000,
+            "median": "5250",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Reward Points Balance",
+          "dataType": "number",
+          "values": {
+            "min": 5000,
+            "max": 10000,
+            "median": "7500",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Member Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Club",
+              "frequency": "25"
+            },
+            {
+              "value": "Premier",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "Net Asset Value",
+          "dataType": "number",
+          "values": {
+            "min": 100,
+            "max": 100000,
+            "median": "50050",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": true,
+            "flowName": "Register"
+          },
+          "events": [
+            {
+              "eventName": "App Install",
+              "properties": [
+                {
+                  "propName": "Install Source",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "App Store",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Google Play",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Register"
+            },
+            {
+              "eventName": "Sign In"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "Registration Type",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Google",
+                  "frequency": "20"
+                },
+                {
+                  "value": "Facebook",
+                  "frequency": "26"
+                },
+                {
+                  "value": "Email",
+                  "frequency": "97"
+                },
+                {
+                  "value": "Apple ID",
+                  "frequency": "100"
+                },
+                {
+                  "value": "Android ID",
+                  "frequency": "7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "Promotion"
+          },
+          "events": [
+            {
+              "eventName": "Click Promo Banner"
+            },
+            {
+              "eventName": "Input Details",
+              "properties": [
+                {
+                  "propName": "Age",
+                  "dataType": "number",
+                  "values": {
+                    "min": 18,
+                    "max": 70,
+                    "median": "44",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Gender",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Male",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Female",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "Withdrawls"
+          },
+          "events": [
+            {
+              "eventName": "App Open"
+            },
+            {
+              "eventName": "Withdraw Funds",
+              "properties": [
+                {
+                  "propName": "Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500000,
+                    "median": "250005",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Confirm Withdrawl",
+              "properties": [
+                {
+                  "propName": "Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500000,
+                    "median": "250005",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "Deposits"
+          },
+          "events": [
+            {
+              "eventName": "App Open"
+            },
+            {
+              "eventName": "Scan Check",
+              "properties": [
+                {
+                  "propName": "Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500000,
+                    "median": "250005",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "qr code",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "photo",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "type-in details",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Deposit",
+              "properties": [
+                {
+                  "propName": "Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500000,
+                    "median": "250005",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Deposit Confirmed"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "Transfer"
+          },
+          "events": [
+            {
+              "eventName": "App Open"
+            },
+            {
+              "eventName": "Initaite Transfer",
+              "properties": [
+                {
+                  "propName": "Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500000,
+                    "median": "320738",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "balance",
+                      "frequency": "83"
+                    },
+                    {
+                      "value": "credit",
+                      "frequency": "76"
+                    },
+                    {
+                      "value": "checking",
+                      "frequency": "71"
+                    },
+                    {
+                      "value": "savings",
+                      "frequency": "87"
+                    },
+                    {
+                      "value": "brokerage",
+                      "frequency": "86"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Transfer Complete",
+              "properties": [
+                {
+                  "propName": "Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500000,
+                    "median": "174082",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    }
+  ],
+  "eventPool": null
+}

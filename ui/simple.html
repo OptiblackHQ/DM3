@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>DM3 - Lite Mode</title>
+
+    <!-- GLOBAL STYLES -->
+    <link rel="stylesheet" href="./css/normalize.css">
+    <link rel="stylesheet" href="./css/globals.css">
+
+    <!-- GLOBAL METHODS -->
+    <script src="app.js"></script>
+
+    <!-- LIBS  -->
+    <script src="./libs/datePicker.js"></script>
+    <script src="./libs/dayjs.min.js"></script>
+
+    <!-- COMPONENTS -->
+    <script src="./components/header-lite.js"></script>
+    <script src="./components/sfdc.js"></script>
+    <script src="./components/basicInfo.js"></script>
+    <script src="./components/simpleEvents.js"></script>
+    <script src="./components/simpleProps.js"></script>
+    <script src="./components/loader.js"></script>
+
+
+
+    <!-- FAVICON -->
+    <link rel="icon" href="./assets/favicon.ico" type="image/ico">
+
+    <!-- MIXPANEL -->
+    <script src="./libs/mpSnippet.js"></script>
+</head>
+
+<body>
+
+    <!-- APP -->
+    <dm-header-lite></dm-header-lite>
+    <dm-sfdc></dm-sfdc>
+    <dm-basic-info></dm-basic-info>
+    <dm-simple-events></dm-simple-events>
+    <dm-simple-props></dm-simple-props>
+
+    <!-- lez go! -->
+    <div class="center invisible" id="letsgo">
+        <a class="pushme">
+            <span class="inner">let's go!</span>
+        </a>
+    </div>
+
+    <!-- persistent stuff goes here -->
+    <script src="userSettings.js"></script>
+    <script src='./components/letsgo.js'></script>
+    <script>
+        window.addEventListener('mpLoaded', ()=>{
+            mixpanel.register({mode: `lite`});
+        })
+    </script>
+
+    <!-- style the lets go button -->
+    <style>
+        .invisible {
+            display: none;
+        }
+
+        .pushme {
+            position: relative;
+            font-weight: 700;
+            background-color: var(--primary);
+            border-radius: 0.6em;
+            display: inline-block;
+            margin: 1em;
+        }
+
+        .pushme .inner {
+            display: inline-block;
+            background-color: #F6F3EB;
+            border-radius: 0.6em;
+            border: 0.3em solid var(--primary);
+            padding: 1em;
+            cursor: pointer;
+            text-transform: uppercase;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            transform: translate3d(0.6em, -0.6em, 0);
+            transition: transform 240ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition-delay: 220ms;
+        }
+
+        .pushme:active .inner,
+        .pushme.click .inner {
+            transform: translate3d(0, 0, 0);
+            transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+
+        .center {
+            position: fixed;
+            top: 19vw;
+            left: 5vw;
+        }
+
+        .sig {
+            position: fixed;
+            bottom: 5px;
+            right: 5px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: sans-serif;
+            color: rgba(0, 0, 0, 0.4);
+        }
+    </style>
+</body>
+
+</html>

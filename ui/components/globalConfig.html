@@ -1,0 +1,306 @@
+<!-- master styles -->
+<link rel="stylesheet" href="./css/globals.css">
+
+<div id="container">
+    <h1 id="globalConfig">
+        <div class="tooltip">Global Setup
+            <span class="tooltiptext small">point me in the right direction...</span>
+        </div>
+        <button id="collapse">hide</button>
+    </h1>
+
+    <div id="globalConfigData" class="whiteBox">
+        <div id="formContainer">
+            <!-- PROJECT DATA -->
+            <div id="projectDetails">
+                <div class="projData">
+                    <span class="label">name:</span>
+                    <input id="dungeonName" class="inputText" type="text" name="dungeonName" placeholder="dungeon name (required)">
+                </div>
+                <br />
+                <div class="projData">
+                    <span class="label">token:</span>
+                    <input id="token" class="inputText" type="text" name="projToken" placeholder="project token (required)">
+                </div>
+                <br />
+                <div class="projData">
+                    <span class="label">secret:</span>
+                    <input id="secret" class="inputText" type="text" name="projSecret" placeholder="project secret (required)">
+                </div>
+                <br />
+                <div class="projData">
+                    <span class="label">seed:</span>
+                    <input id="seed" class="inputText" type="text" name="seed" placeholder="any text value, used for random engine (required)">
+                </div>
+                <br />
+
+                <!-- service accounts -->
+                <div class="projData">
+                    <span class="label">acct:</span>
+                    <div class="serviceAccountInfo">
+                        <input id="serviceAcct" class="smallInput" type="text" placeholder="service acct username (PROJECT LEVEL)" />
+                        <input id="servicePass" class="smallInput" type="text" placeholder="service acct secret (PROJECT LEVEL)" />
+                    </div>
+                </div>
+                <br />
+            </div>
+
+            <!-- DATE PICKER -->
+            <span class="label">
+                <div class="tooltip">?
+                    <span class="tooltiptext">when should the first event appear</span>
+                </div> start date:
+                <vaadin-date-picker theme="custom-input-field-style custom-overlay" placeholder="dd/mm/yyyy" min="2020-01-01" id="startDate">
+                </vaadin-date-picker>
+                <span id="deltaFromStartDate" class="numDays">(90 days ago)</span>
+            </span>
+
+            <dom-module id="custom-overlay" theme-for="vaadin-date-picker-overlay">
+                <template>
+                    <style>
+                        :host([theme~="custom-overlay"]) [part="overlay"] {
+                            background: var(--primary);
+                            --lumo-header-text-color: var(--lumo-tint-80pct);
+                            --lumo-body-text-color: var(--lumo-tint-60pct);
+                            --lumo-secondary-text-color: var(--lumo-tint-50pct);
+                            --lumo-tertiary-text-color: var(--lumo-tint-40pct);
+                            --lumo-disabled-text-color: var(--lumo-tint-20pct);
+                            --lumo-primary-color-10pct: var(--lumo-tint-5pct);
+                            --lumo-primary-color-50pct: var(--lumo-tint-50pct);
+                            --lumo-primary-text-color: var(--lumo-tint);
+                            -webkit-backdrop-filter: blur(20px);
+                            backdrop-filter: blur(20px);
+                        }
+                    </style>
+                </template>
+            </dom-module>
+
+            <div id="refreshSchedule">
+                <input type="checkbox" id="autoRefresh" />continue sending data until
+                <vaadin-date-picker theme="custom-input-field-style custom-overlay" placeholder="dd/mm/yyyy" id="refreshEndDate"></vaadin-date-picker>
+                <span id="refreshDays" class="numDays"></span>
+            </div>
+
+            <br /><br />
+            <!-- SELECTORS -->
+            <span class="label">
+                <div class="tooltip">?
+                    <span class="tooltiptext">MAX # of users in EACH cohort?<br />1,000 | 5,000 | 10,000 | 25,000</span>
+                </div> size:
+                <div class="radioContainer" id="sizeChoice">
+                    <div>
+                        <img src="../assets/small.png" alt="small dungeon" /><br />
+                        <input class="radioSelector" type="radio" name="sizeOption" id="small" value="small"><br />
+                        <label for="small">Small</label>
+                    </div>
+
+                    <div>
+                        <img src="../assets/medium.png" alt="medium dungeon" /><br />
+                        <input class="radioSelector" type="radio" name="sizeOption" id="medium" value="medium"><br />
+                        <label for="medium">Medium</label>
+                    </div>
+
+                    <div>
+                        <img src="../assets/large.png" alt="large dungeon" /><br />
+                        <input class="radioSelector" type="radio" name="sizeOption" id="large" value="large"><br />
+                        <label for="large">Large</label>
+                    </div>
+
+                    <div>
+                        <img src="../assets/huge.png" alt="huge dungeon" /><br />
+                        <input class="radioSelector" type="radio" name="sizeOption" id="huge" value="huge"><br />
+                        <label for="huge">Huge</label>
+                    </div>
+                </div>
+            </span>
+
+            <span class="label">
+                <div class="tooltip">?
+                    <span class="tooltiptext">a homebrew algorithm to determine how events are distributed over time</span>
+                </div> algo:
+                <div class="radioContainer" id="algoChoice">
+                    <div>
+                        <img src="../assets/steadyGrow.png" alt="steady growth" /><br />
+                        <input class="radioSelector" type="radio" name="algoOption" id="steadyGrowth" value="steadyGrowth"><br />
+                        <label for="huey">aggressive growth</label>
+                    </div>
+
+                    <div>
+                        <img src="../assets/churnBurn.png" alt="churn and burn" /><br />
+                        <input class="radioSelector" type="radio" name="algoOption" id="churnAndBurn" value="churnAndBurn"><br />
+                        <label for="dewey">churn and burn</label>
+                    </div>
+
+                    <div>
+                        <img src="../assets/predPolly.png" alt="predictable polly" /><br />
+                        <input class="radioSelector" type="radio" name="algoOption" id="predictablePolly" value="predictablePolly" checked><br />
+                        <label for="louie">predictable polly</label>
+                    </div>
+
+                    <div>
+                        <img src="../assets/utterChaos.png" alt="utter chaos" /><br />
+                        <input class="radioSelector" type="radio" name="algoOption" id="utterChaos" value="utterChaos"><br />
+                        <label for="louie">utter chaos</label>
+                    </div>
+                </div>
+            </span>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    #container {
+        top: 140px;
+        position: relative;
+        /* padding-left: 4vw; */
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 20px;
+        /* margin: auto auto; */
+        align-content: center;
+        flex-wrap: wrap;
+    }
+
+    #formContainer {
+        padding-left: 12%;
+    }
+
+    #globalConfigData {
+        /* height: 686px; */
+        background-color: var(--white);
+        width: 86%;
+        border: 1px solid #e9e9e9;
+        border-radius: 10px;
+        padding: 20px;
+        /* padding-left: 12%; */
+        display: flex;
+        flex-direction: column;
+    }
+
+    h1 {
+        color: var(--primary);
+        font-size: 25px;
+    }
+
+    #refreshSchedule {
+        display: inline;
+        margin-left: 1%;
+    }
+
+    #projectDetails {
+        display: table;
+    }
+
+
+    .projData {
+        display: table-row;
+    }
+
+
+    #projectDetails span {
+        display: table-cell;
+        width: 1%;
+    }
+
+    #projectDetails input {
+        display: table-cell;
+        margin-left: 10px;
+    }
+
+    .numDays {
+        margin-left: 13px;
+        color: var(--altColor);
+        opacity: .75;
+    }
+
+    input.inValid {
+        background-color: var(--redAlert) !important;
+    }
+
+
+
+    div.projData span.label {
+        line-height: 3;
+    }
+
+
+    vaadin-date-picker {
+        margin-left: .7%;
+    }
+
+    input.inputText {
+        width: 45vw;
+        border-radius: var(--lumo-border-radius);
+        background-color: var(--lumo-contrast-10pct);
+        padding: 0 calc(0.375em + var(--lumo-border-radius) / 4 - 1px);
+        font-weight: 500;
+        line-height: 3;
+        position: relative;
+        cursor: text;
+        box-sizing: border-box;
+        border: none;
+        font-size: 14px;
+        /*    margin-left: 10px;
+    float: right;
+    margin-right: 34%;*/
+    }
+
+    .serviceAccountInfo {
+        display: inline-flex;
+        justify-content: flex-start;
+        width: 45.5vw;
+    }
+
+
+    div.serviceAccountInfo input {
+        width: 100%;
+        margin-right: 0%;
+    }
+
+    input.smallInput {
+        width: 58%;
+        margin-left: 10px;
+        border-radius: var(--lumo-border-radius);
+        background-color: var(--lumo-contrast-10pct);
+        padding: 0 calc(0.375em + var(--lumo-border-radius) / 4 - 1px);
+        font-weight: 500;
+        line-height: 3;
+        position: relative;
+        cursor: text;
+        box-sizing: border-box;
+        border: none;
+        font-size: 14px;
+    }
+
+
+    .radioContainer {
+        display: flex;
+        padding-left: 15%;
+        flex-direction: row;
+        justify-content: space-between;
+        padding-right: 24%;
+    }
+
+    input.radioSelector {
+        margin-left: 38%;
+        margin-top: 10px;
+    }
+
+    #sizeChoice label {
+        margin-left: 13%;
+    }
+
+    img {
+        opacity: .6;
+        margin-left: 13%;
+    }
+
+    img:hover {
+        opacity: 1;
+    }
+
+    .hide {
+        display: none !important;
+    }
+</style>

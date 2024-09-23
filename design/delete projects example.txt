@@ -1,0 +1,4 @@
+curl 'https://mixpanel.com/organizations/328203/delete-projects/' \
+
+  --data-raw '{"projectIds":[2657207,2658093,2658097,2658101,2658108,2655404,2655677,2656148,2657381]}' \
+  --compressed

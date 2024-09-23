@@ -1,0 +1,181 @@
+:root {
+    --primary: #4f44e0;
+    --lightText: #fff;
+    --darkText: #2a2a2f;
+    --greyText: #f6f6f6;
+    --highlightText: #ffd209;
+    --backgroundGrey: #f6f6f6;
+    --white: #ffffff;
+    --altColor: #ff7557;
+    --redAlert: rgba(227, 79, 47, 0.4);
+    --errors: rgba(227, 79, 47, 1);
+}
+
+@font-face {
+    font-family: 'bold';
+    /*a name to be used later*/
+    src: url('../fonts/apercu-bold-pro.woff2');
+    /*URL to font*/
+}
+
+@font-face {
+    font-family: 'medium';
+    /*a name to be used later*/
+    src: url('../fonts/apercu-medium-pro.woff2');
+    /*URL to font*/
+}
+
+@font-face {
+    font-family: 'mono';
+    /*a name to be used later*/
+    src: url('../fonts/apercu-mono-regular-pro.woff2');
+    /*URL to font*/
+}
+
+@font-face {
+    font-family: 'regular';
+    /*a name to be used later*/
+    src: url('../fonts/apercu-regular-pro.woff2');
+    /*URL to font*/
+}
+
+
+
+* {
+    font-family: 'regular';
+}
+
+body {
+    background-color: var(--backgroundGrey);
+}
+
+.invalid {
+    background-color: var(--redAlert) !important;
+}
+
+/*tool tips*/
+.tooltip {
+    position: relative;
+    display: inline;
+    border-bottom: 1px dotted black;
+}
+
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 400px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    max-width: 400px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-weight: 100 !important;
+}
+
+.tooltiptext.small {
+    font-size: 14px;
+    font-weight: 100 !important;
+}
+
+.tooltip .tooltiptext.small::after {
+    border: none !important;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+
+h1 .tooltip {
+    border: none;
+}
+
+
+.tooltip .tooltiptext.optionTip {
+    width: 150px;
+}
+
+
+a {
+    cursor: pointer;
+}
+
+.dropdown-content a:active {
+    -webkit-filter: invert(100%);
+    background-color: var(--white);
+}
+
+/* sliders */
+
+/*small*/
+
+input[type='range'] {
+    overflow: hidden;
+    width: 90px;
+    height: 16px;
+    -webkit-appearance: none;
+    background-color: var(--altColor);
+}
+
+input[type='range']::-webkit-slider-runnable-track {
+    height: 16px;
+    -webkit-appearance: none;
+    color: var(--primary);
+    margin-top: -1px;
+}
+
+input[type='range']::-webkit-slider-thumb {
+    width: 10px;
+    -webkit-appearance: none;
+    height: 16px;
+    cursor: ew-resize;
+    background: var(--darkText);
+    box-shadow: -80px 0 0 80px var(--primary);
+}
+
+/* big */
+input.big[type='range'] {
+    overflow: hidden;
+    width: 48vw;
+    height: 16px;
+    -webkit-appearance: none;
+    background-color: var(--altColor);
+}
+
+input.big[type='range']::-webkit-slider-runnable-track {
+    height: 16px;
+    -webkit-appearance: none;
+    color: var(--primary);
+    margin-top: -1px;
+}
+
+input.big[type='range']::-webkit-slider-thumb {
+    width: 10px;
+    -webkit-appearance: none;
+    height: 16px;
+    cursor: ew-resize;
+    background: var(--darkText);
+    box-shadow: -500px 0 0 500px var(--primary);
+}
+
+button {
+    cursor: pointer;
+}

@@ -1,0 +1,561 @@
+<!-- master styles -->
+<!-- <link rel="stylesheet" href="./css/globals.css"> -->
+
+<div id="allMeta">
+    <h1>
+        <div class="tooltip">Metadata <button id="toggleMeta">hide</button>
+            <span class="tooltiptext small">the SLIDERS configure how this cohort behaves<br />the TOGGLES determine what extra data is included</span>
+        </div>
+    </h1>
+    <div id="outerWrapper">
+        <div id="settingsWrapper">
+            <div id="topSection" class="col">
+                <div class="option">
+                    <span class="label">cohort name:</span>
+                    <input id="cohortName" class="inputText" type="text" name="cohortName" placeholder="Rider/Driver/Seller/Buyer">
+                    <br />
+                </div>
+            </div>
+            <div class="randoButton"><span id="randomizeMeta">🎲</span></div>
+            <div id="controls">
+                <div id="leftColumn" class="col">
+                    <div class="option">
+                        <span class="label"># of users</span>
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">size of population, relative to dungeon size</span>
+                        </div>
+                        <input type="range" min="1" max="100" value="100" id="percentPopulation">
+                        <div class="sliderValueLabel"></div>
+                    </div>
+
+                    <div class="option">
+                        <span class="label">retention</span>
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">% of population to be retained</span>
+                        </div>
+                        <input type="range" min="1" max="100" value="50" id="seenChance">
+                        <div class="sliderValueLabel"></div>
+
+                    </div>
+
+                    <div class="option">
+                        <span class="label">churn</span>
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">daily chance to churn</span>
+                        </div>
+                        <input type="range" min="1" max="100" value="20" id="churnChance">
+                        <div class="sliderValueLabel"></div>
+                    </div>
+
+                    <div class="option">
+                        <span class="label">chaos</span>
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">amount of "noiseness" for retention + churn</span>
+                        </div>
+                        <input type="range" min="1" max="100" value="5" id="chaosRate">
+                        <div class="sliderValueLabel"></div>
+                    </div>
+
+                </div>
+
+
+                <div id="rightColumn" class="col">
+                    <div id="allToggles">
+                        <div id="leftToggles" class="toggles">
+                            <div class="option">
+                                <span class="label">is anon
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">supress $name $email $photo</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolAnon">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="option">
+                                <span class="label">is power cohort
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">users almost never churn</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolPowerCohort">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="option">
+                                <span class="label">default event props
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">include default event props</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolDefaultEventProps" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="option">
+                                <span class="label">default user props
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">include default people props</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolDefaultUserProps" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="rightToggles" class="toggles">
+                            <div class="option">
+                                <span class="label">has campaigns
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">include $utm_source $utm_medium etc...</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolCampaigns" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="option">
+                                <span class="label">is Web
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">include $browser etc...</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolWeb" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="option">
+                                <span class="label">is iOS
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">include iOS $devices</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="booliOS">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="option">
+                                <span class="label">is Android
+                                    <div class="tooltip">?
+                                        <span class="tooltiptext small optionTip">include android $devices</span>
+                                    </div>
+                                </span>
+                                <label class="switch">
+                                    <input type="checkbox" id="boolAndroid">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- DATE PICKER -->
+            <span class="label" id="cohortDatePicker">
+                <div class="tooltip">?
+                    <span class="tooltiptext">optional: when should this cohort first appear?</span>
+                </div> cohort born:
+                <vaadin-date-picker theme="custom-input-field-style custom-overlay" placeholder="dd/mm/yyyy" min="2020-01-01" id="cohortBorn">
+                </vaadin-date-picker>
+                <span id="deltaFromStartDate" class="numDays"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    #cohortDatePicker {
+        padding-left: .5%;
+        padding-bottom: .5%;
+    }
+
+    /* DUPE STYLES */
+    :root {
+        --primary: #4f44e0;
+        --lightText: #fff;
+        --darkText: #2a2a2f;
+        --greyText: #f6f6f6;
+        --highlightText: #ffd209;
+        --backgroundGrey: #f6f6f6;
+        --white: #ffffff;
+        --altColor: #ff7557;
+        --redAlert: rgba(227, 79, 47, 0.4);
+        --errors: rgba(227, 79, 47, 1);
+    }
+
+    @font-face {
+        font-family: 'bold';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-bold-pro.woff2');
+        /*URL to font*/
+    }
+
+    @font-face {
+        font-family: 'medium';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-medium-pro.woff2');
+        /*URL to font*/
+    }
+
+    @font-face {
+        font-family: 'mono';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-mono-regular-pro.woff2');
+        /*URL to font*/
+    }
+
+    @font-face {
+        font-family: 'regular';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-regular-pro.woff2');
+        /*URL to font*/
+    }
+
+
+
+    * {
+        font-family: 'regular';
+    }
+
+    body {
+        background-color: var(--backgroundGrey);
+    }
+
+    .invalid {
+        background-color: var(--redAlert) !important;
+    }
+
+    /*tool tips*/
+    .tooltip {
+        position: relative;
+        display: inline;
+        border-bottom: 1px dotted black;
+    }
+
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 400px;
+        background-color: #555;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 5px 0;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -60px;
+        max-width: 400px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-weight: 100 !important;
+    }
+
+    .tooltiptext.small {
+        font-size: 14px;
+        font-weight: 100 !important;
+    }
+
+    .tooltip .tooltiptext.small::after {
+        border: none !important;
+    }
+
+    .tooltip .tooltiptext::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #555 transparent transparent transparent;
+    }
+
+    .tooltip:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    h1 .tooltip {
+        border: none;
+    }
+
+
+    .tooltip .tooltiptext.optionTip {
+        width: 150px;
+    }
+
+
+    a {
+        cursor: pointer;
+    }
+
+    .dropdown-content a:active {
+        -webkit-filter: invert(100%);
+        background-color: var(--white);
+    }
+
+    /* sliders */
+
+    /*small*/
+
+    input[type='range'] {
+        overflow: hidden;
+        width: 90px;
+        height: 16px;
+        -webkit-appearance: none;
+        background-color: var(--altColor);
+    }
+
+    input[type='range']::-webkit-slider-runnable-track {
+        height: 16px;
+        -webkit-appearance: none;
+        color: var(--primary);
+        margin-top: -1px;
+    }
+
+    input[type='range']::-webkit-slider-thumb {
+        width: 10px;
+        -webkit-appearance: none;
+        height: 16px;
+        cursor: ew-resize;
+        background: var(--darkText);
+        box-shadow: -80px 0 0 80px var(--primary);
+    }
+
+    /* big */
+    input.big[type='range'] {
+        overflow: hidden;
+        width: 48vw;
+        height: 16px;
+        -webkit-appearance: none;
+        background-color: var(--altColor);
+    }
+
+    input.big[type='range']::-webkit-slider-runnable-track {
+        height: 16px;
+        -webkit-appearance: none;
+        color: var(--primary);
+        margin-top: -1px;
+    }
+
+    input.big[type='range']::-webkit-slider-thumb {
+        width: 10px;
+        -webkit-appearance: none;
+        height: 16px;
+        cursor: ew-resize;
+        background: var(--darkText);
+        box-shadow: -500px 0 0 500px var(--primary);
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    /* ACTUAL STYLES */
+    h1 {
+        padding-left: 12px;
+        color: var(--primary);
+        font-size: 25px;
+        font-weight: 100;
+    }
+
+
+    div.toggles {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+    }
+
+    #topSection {
+        display: flex;
+        padding-bottom: 25px;
+        align-items: baseline;
+        width: auto;
+    }
+
+    #topSection .option {
+        display: contents;
+
+    }
+
+    #settingsWrapper {
+        display: flex;
+        flex-direction: column;
+
+
+    }
+
+    .randoButton {
+        position: relative;
+        top: -32px;
+        left: 41px;
+
+    }
+
+    #randomizeMeta {
+        opacity: .5;
+        position: absolute;
+        font-size: 27px;
+        -webkit-user-select: none;
+    }
+
+    #randomizeMeta:hover {
+        cursor: pointer;
+        opacity: 1;
+        -webkit-filter: invert(100%);
+    }
+
+    #randomizeMeta:active {
+        -webkit-filter: invert(0%)
+    }
+
+    .sliderValueLabel {
+        padding-left: 25px;
+    }
+
+    #outerWrapper {
+        margin: auto auto;
+        border: 1px solid #e9e9e9;
+        border-radius: 10px;
+        background-color: var(--white);
+        width: 93%;
+        background-color: var(--white);
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    input.inValid {
+        background-color: var(--redAlert) !important;
+    }
+
+    .col {
+        background-color: var(--white);
+        width: 100%;
+        padding-left: 10px;
+        padding-top: 10px;
+    }
+
+    #controls {
+        display: flex;
+        flex-direction: row;
+
+    }
+
+
+    #allToggles {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        margin-top: -7vh;
+        font-size: clamp(5px, 1.1vw, 16px);
+    }
+
+    .option {
+        padding-bottom: 10px;
+    }
+
+    #leftColumn {
+        display: flex;
+        /*flex-direction: column;*/
+        justify-content: space-between;
+    }
+
+    #rightColumn {
+        padding-top: 0px;
+    }
+
+    /* The switch - the box around the slider */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 19px;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 11px;
+        width: 11px;
+        left: 3px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: var(--primary);
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked+.slider:before {
+        -webkit-transform: translateX(20px);
+        -ms-transform: translateX(20px);
+        transform: translateX(20px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
+    /* text input */
+    input.inputText {
+        width: 40%;
+        padding-left: 10px;
+        margin-left: 10px;
+        border-radius: var(--lumo-border-radius);
+        background-color: var(--lumo-contrast-10pct);
+        padding: 0 calc(0.375em + var(--lumo-border-radius) / 4 - 1px);
+        font-weight: 500;
+        line-height: 3;
+        position: relative;
+        cursor: text;
+        box-sizing: border-box;
+        border: none;
+        font-size: 16px;
+        float: right;
+
+    }
+
+    .hide {
+        display: none !important;
+    }
+</style>

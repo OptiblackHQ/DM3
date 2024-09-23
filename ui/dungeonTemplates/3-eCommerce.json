@@ -1,0 +1,996 @@
+﻿{
+  "config": {
+    "name": "",
+    "token": "",
+    "secret": "",
+    "seed": "buy buy buy stuff... please!!!",
+    "size": "small",
+    "algo": "utterChaos",
+    "serviceAcct": "",
+    "pass": ""
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "100",
+        "chaosRate": "41",
+        "chanceToChurnEveryDay": "36",
+        "chanceToBeSeenEveryDay": "68",
+        "cohortName": "Consumer",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 43,
+          "dailyChance": 88
+        },
+        "events": [
+          {
+            "eventName": "Log In"
+          },
+          {
+            "eventName": "View Product",
+            "properties": [
+              {
+                "propName": "Scroll %",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "25%",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "50%",
+                    "frequency": "59"
+                  },
+                  {
+                    "value": "75%",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "100%",
+                    "frequency": "13"
+                  }
+                ]
+              },
+              {
+                "propName": "Page Variant",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "A",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "B",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "C",
+                    "frequency": "25"
+                  }
+                ]
+              },
+              {
+                "propName": "Item Price",
+                "dataType": "number",
+                "values": {
+                  "min": 16,
+                  "max": 99,
+                  "median": "48",
+                  "allowDecimals": false
+                }
+              }
+            ]
+          },
+          {
+            "eventName": "Search",
+            "properties": [
+              {
+                "propName": "Search Term",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "foo",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "bar",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "baz",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "qux",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "corge",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "grault",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "garply",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "waldo",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "fred",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "plugh",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "xyzzy",
+                    "frequency": "25"
+                  }
+                ]
+              },
+              {
+                "propName": "# Results Returned",
+                "dataType": "number",
+                "values": {
+                  "min": 1,
+                  "max": 10,
+                  "median": "3",
+                  "allowDecimals": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Age",
+          "dataType": "number",
+          "values": {
+            "min": 16,
+            "max": 88,
+            "median": "36",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Subscriber",
+          "dataType": "bool",
+          "values": [
+            {
+              "value": "true",
+              "frequency": "25"
+            },
+            {
+              "value": "false",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "CSAT",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 100,
+            "median": "88",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "LTV ($USD)",
+          "dataType": "number",
+          "values": {
+            "min": 30,
+            "max": 5000,
+            "median": "756",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "26",
+            "chaosRate": "26",
+            "isFirstTime": false,
+            "flowName": "💰 Purchase"
+          },
+          "events": [
+            {
+              "eventName": "View Product",
+              "properties": [
+                {
+                  "propName": "Scroll %",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "25%",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "50%",
+                      "frequency": "59"
+                    },
+                    {
+                      "value": "75%",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "100%",
+                      "frequency": "13"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Page Variant",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "A",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "B",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "C",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 16,
+                    "max": 99,
+                    "median": "48",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Add to Cart",
+              "properties": [
+                {
+                  "propName": "Scroll %",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "25%",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "50%",
+                      "frequency": "59"
+                    },
+                    {
+                      "value": "75%",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "100%",
+                      "frequency": "13"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Page Variant",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "A",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "B",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "C",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 16,
+                    "max": 99,
+                    "median": "48",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Checkout #1: Address",
+              "properties": [
+                {
+                  "propName": "Cart Qty",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 39,
+                    "max": 500,
+                    "median": "132",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Checkout #2: Payment",
+              "properties": [
+                {
+                  "propName": "Cart Qty",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "9",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 39,
+                    "max": 500,
+                    "median": "440",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Complete Purchase",
+              "properties": [
+                {
+                  "propName": "Cart Qty",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 39,
+                    "max": 500,
+                    "median": "306",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Credit Card Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Visa",
+                      "frequency": "34"
+                    },
+                    {
+                      "value": "Mastercard",
+                      "frequency": "76"
+                    },
+                    {
+                      "value": "Amex",
+                      "frequency": "6"
+                    },
+                    {
+                      "value": "Discover",
+                      "frequency": "63"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Delivery Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "DHL Expedited",
+                      "frequency": "47"
+                    },
+                    {
+                      "value": "DHL Emax",
+                      "frequency": "93"
+                    },
+                    {
+                      "value": "UPS Ground",
+                      "frequency": "84"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Discount Code Promo",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "APR21",
+                      "frequency": "42"
+                    },
+                    {
+                      "value": "10OFF21",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "20OFF21",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "SPRING21",
+                      "frequency": "13"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "category",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Clothing",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Shoes",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Jewelry &amp; Watches",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Books",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Movies",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Music",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Games",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Electronics",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Computers",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Smart Home",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Home",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Garden &amp; Tools",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Pet Supplies",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Food &amp; Grocery",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Beauty",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Health",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Toys",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Kids",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Baby",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Handmade",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Sports",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Outdoors",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Automotive",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Industrial",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Entertainment",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Art",
+                  "frequency": "25"
+                }
+              ]
+            },
+            {
+              "propName": "SKU",
+              "dataType": "number",
+              "values": {
+                "min": 1,
+                "max": 500,
+                "median": "251",
+                "allowDecimals": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventPool": {
+    "events": [
+      {
+        "eventName": "Page View",
+        "properties": [
+          {
+            "propName": "Scroll %",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "25%",
+                "frequency": "25"
+              },
+              {
+                "value": "50%",
+                "frequency": "59"
+              },
+              {
+                "value": "75%",
+                "frequency": "25"
+              },
+              {
+                "value": "100%",
+                "frequency": "13"
+              }
+            ]
+          },
+          {
+            "propName": "Page Variant",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "A",
+                "frequency": "25"
+              },
+              {
+                "value": "B",
+                "frequency": "25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "View Collection Page",
+        "properties": [
+          {
+            "propName": "Scroll %",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "25%",
+                "frequency": "25"
+              },
+              {
+                "value": "50%",
+                "frequency": "59"
+              },
+              {
+                "value": "75%",
+                "frequency": "25"
+              },
+              {
+                "value": "100%",
+                "frequency": "13"
+              }
+            ]
+          },
+          {
+            "propName": "Page Variant",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "A",
+                "frequency": "25"
+              },
+              {
+                "value": "B",
+                "frequency": "25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "Add to Cart",
+        "properties": [
+          {
+            "propName": "Item Name",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "CBD Oil for Dogs - Calm",
+                "frequency": "81"
+              },
+              {
+                "value": "CBD Oil for Dogs - Wellness",
+                "frequency": "91"
+              },
+              {
+                "value": "CBD Oil for Cats - Mobility",
+                "frequency": "47"
+              },
+              {
+                "value": "CBD Oil for Cats - Relief",
+                "frequency": "25"
+              },
+              {
+                "value": "Mobility Soft Chews",
+                "frequency": "14"
+              },
+              {
+                "value": "Wag N' Rinse",
+                "frequency": "15"
+              }
+            ]
+          },
+          {
+            "propName": "Item Category",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "Oils",
+                "frequency": "25"
+              },
+              {
+                "value": "Treats",
+                "frequency": "25"
+              },
+              {
+                "value": "Probiotics",
+                "frequency": "25"
+              },
+              {
+                "value": "Other CBD",
+                "frequency": "25"
+              }
+            ]
+          },
+          {
+            "propName": "Item Price",
+            "dataType": "number",
+            "values": {
+              "min": 16,
+              "max": 99,
+              "median": "48",
+              "allowDecimals": false
+            }
+          },
+          {
+            "propName": "Item SKU",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "293842",
+                "frequency": "25"
+              },
+              {
+                "value": "683928",
+                "frequency": "25"
+              },
+              {
+                "value": "563723",
+                "frequency": "25"
+              },
+              {
+                "value": "2654374",
+                "frequency": "25"
+              },
+              {
+                "value": "162745",
+                "frequency": "25"
+              },
+              {
+                "value": "238694",
+                "frequency": "25"
+              },
+              {
+                "value": "384837",
+                "frequency": "25"
+              }
+            ]
+          },
+          {
+            "propName": "Subscription?",
+            "dataType": "bool",
+            "values": [
+              {
+                "value": "true",
+                "frequency": "25"
+              },
+              {
+                "value": "false",
+                "frequency": "25"
+              }
+            ]
+          },
+          {
+            "propName": "Item Quantity",
+            "dataType": "number",
+            "values": {
+              "min": 1,
+              "max": 6,
+              "median": "2",
+              "allowDecimals": false
+            }
+          }
+        ]
+      },
+      {
+        "eventName": "Open Email",
+        "properties": [
+          {
+            "propName": "Email Variation",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "Variant A",
+                "frequency": "25"
+              },
+              {
+                "value": "Variant B",
+                "frequency": "60"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "Click Email",
+        "properties": [
+          {
+            "propName": "Email Variation",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "Variant A",
+                "frequency": "25"
+              },
+              {
+                "value": "Variant B",
+                "frequency": "25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "Search",
+        "properties": [
+          {
+            "propName": "Search Term",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "foo",
+                "frequency": "25"
+              },
+              {
+                "value": "bar",
+                "frequency": "25"
+              },
+              {
+                "value": "baz",
+                "frequency": "25"
+              },
+              {
+                "value": "qux",
+                "frequency": "25"
+              },
+              {
+                "value": "corge",
+                "frequency": "25"
+              },
+              {
+                "value": "grault",
+                "frequency": "25"
+              },
+              {
+                "value": "garply",
+                "frequency": "25"
+              },
+              {
+                "value": "waldo",
+                "frequency": "25"
+              },
+              {
+                "value": "fred",
+                "frequency": "25"
+              },
+              {
+                "value": "plugh",
+                "frequency": "25"
+              },
+              {
+                "value": "xyzzy",
+                "frequency": "25"
+              }
+            ]
+          },
+          {
+            "propName": "# Results Returned",
+            "dataType": "number",
+            "values": {
+              "min": 1,
+              "max": 10,
+              "median": "3",
+              "allowDecimals": false
+            }
+          }
+        ]
+      },
+      {
+        "eventName": "Return Item",
+        "properties": [
+          {
+            "propName": "Return Reason",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "Shipping Delay",
+                "frequency": "25"
+              },
+              {
+                "value": "Wrong Item",
+                "frequency": "25"
+              },
+              {
+                "value": "Incorrect Quantity",
+                "frequency": "25"
+              },
+              {
+                "value": "Damaged",
+                "frequency": "25"
+              },
+              {
+                "value": "Other",
+                "frequency": "25"
+              }
+            ]
+          },
+          {
+            "propName": "Return Shipping Cost",
+            "dataType": "number",
+            "values": {
+              "min": 1,
+              "max": 10,
+              "median": "5",
+              "allowDecimals": false
+            }
+          },
+          {
+            "propName": "Return Processing Fee",
+            "dataType": "number",
+            "values": {
+              "min": 1,
+              "max": 10,
+              "median": "6",
+              "allowDecimals": false
+            }
+          },
+          {
+            "propName": "Return SKU",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "293842",
+                "frequency": "69"
+              },
+              {
+                "value": "683928",
+                "frequency": "44"
+              },
+              {
+                "value": "563723",
+                "frequency": "13"
+              },
+              {
+                "value": "2654374",
+                "frequency": "43"
+              },
+              {
+                "value": "162745",
+                "frequency": "81"
+              },
+              {
+                "value": "238694",
+                "frequency": "37"
+              },
+              {
+                "value": "384837",
+                "frequency": "25"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eventName": "Refer a Friend"
+      },
+      {
+        "eventName": "Sign Up"
+      }
+    ]
+  }
+}

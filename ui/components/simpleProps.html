@@ -1,0 +1,227 @@
+<div id="container">
+    <div id="title">
+        <h1 id="globalConfig">Dimensions</h1>(properties)
+        <div id="validation">
+            <span id="isGood" class="invisible">✅</span>
+            <span id="isBad" class="invisible">🚫</span>
+        </div>
+
+    </div>
+    <div id="propControl">
+        <button id="addProp">+ prop</button><span>(note: props are optional)</span>
+    </div>
+
+    <!-- template for new props -->
+    <template id="propTemplate">
+        <div class="simpleProp">
+            <label>what is the name of this property? <span class="delete"><button>- prop</button></span></label>
+            <input type="text" placeholder="video category" class="propKey" />
+            <label>what are the possible values <span class="propNameLabel"></span>?</label>
+            <span class="small">provide a comma separated list of possible values</span>
+            <input type="text" placeholder="humor, politics, drama, philosophy" class="propValues" />
+            <br/>
+            <ul class="propLabels"></ul>    
+        </div>
+    </template>
+</div>
+
+
+
+
+
+
+
+<style>
+    li {
+        list-style: none;
+        margin-right: 2%;
+        padding: 5px;
+        height: 0%;
+
+    }
+
+    li.propLabel {
+        color: var(--primary);
+        border-style: solid;
+        border-width: 1px;
+        border-color: var(--lumo-contrast-40pct);
+    }
+
+
+    .propLabels {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        max-width: 43vw;
+    }
+
+    .propNameLabel {
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    .invalid {
+        background-color: var(--highlightText);
+    }
+
+    .valid {
+        background-color: var(--lumo-success-color-50pct);
+
+    }
+
+    .invisible {
+        display: none;
+    }
+
+    #propControl span {
+        padding-left: .5vw;
+        opacity: .5;
+        font-size: 12px;
+
+    }
+
+    .delete {
+        font-size: 10px;
+        opacity: .3;
+
+    }
+
+    .simpleProp {
+        display: contents;
+    }
+
+    .propKey {
+        margin-bottom: 1%;
+        margin-top: 5px;
+    }
+
+    #addProp {
+        width: 56px;
+        margin-bottom: 1%;
+    }
+
+    #validation {
+        display: inline;
+        padding-left: 1.5%;
+        font-size: 18px;
+    }
+
+    .small {
+        font-size: 12px;
+        opacity: .75
+    }
+
+    label {
+        color: var(--altColor);
+        font-size: 20px;
+    }
+
+
+    #platforms {
+        display: flex;
+        margin-top: 10px
+    }
+
+    #title {
+        margin-bottom: 0.5vw;
+    }
+
+    #container {
+        /* top: 140px; */
+        position: relative;
+        /* padding-left: 4vw; */
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 12%;
+        /* margin: auto auto; */
+        align-content: center;
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        color: var(--primary);
+        font-size: 25px;
+        display: inline;
+        padding-right: .5vw;
+    }
+
+    input {
+        width: 45vw;
+        border-radius: var(--lumo-border-radius);
+        background-color: var(--lumo-contrast-10pct);
+        padding: 0 calc(0.375em + var(--lumo-border-radius) / 4 - 1px);
+        font-weight: 500;
+        line-height: 3;
+        position: relative;
+        cursor: text;
+        box-sizing: border-box;
+        border: none;
+        font-size: 14px;
+    }
+
+    /* SLIDER toggle */
+
+    /* The switch - the box around the slider */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 19px;
+        margin-left: 1%;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 11px;
+        width: 11px;
+        left: 3px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: var(--primary);
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked+.slider:before {
+        -webkit-transform: translateX(20px);
+        -ms-transform: translateX(20px);
+        transform: translateX(20px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+</style>

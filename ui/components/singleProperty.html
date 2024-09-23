@@ -1,0 +1,480 @@
+<!-- master styles -->
+<!-- <link rel="stylesheet" href="./css/globals.css"> -->
+
+<div class="prop">
+    <!--     <div id="randomContainer">
+        <span id="randomize">🎲</span>
+    </div> -->
+    <span class="desc">property:</span>
+    <input type="text" class="key" placeholder="key"> :
+    <input type="text" class="values" placeholder="values (comma separated)">
+    <select name="propDataType" class="propDataType" tabindex="-1">
+        <option value="string">string</option>
+        <option value="number">number</option>
+        <option value="list">list</option>
+        <option value="bool">bool</option>
+        <option value="date">date</option>
+    </select>
+    <div class="tooltip">
+        <button id="duplicateProp" tabindex="-1"><span>⌘</span></button>
+        <span class="tooltiptext controls small">dupe<br />prop</span>
+    </div>
+    <div class="tooltip">
+        <button id="deleteProp" tabindex="-1">-</button>
+        <span class="tooltiptext controls small">remove<br />prop</span>
+    </div>
+    <div class="tooltip">
+        <div class="optionsWrapper">
+            <button id="sendPropTo" tabindex="-1">→
+                <div id="sendPropToDropDown" class="dropdown-content"></div>
+            </button>
+        </div>
+        <span class="tooltiptext controls small">copy<br />elsewhere</span>
+    </div>
+    <div class="tooltip">
+        <div class="optionsWrapper">
+            <button id="loadPropFrom" tabindex="-1">...
+                <div id="loadPropFromDropDown" class="dropdown-content">
+                    <input placeholder="search terms" id="filterList" onkeyup="event.preventDefault()" />
+                </div>
+            </button>
+            <span class="tooltiptext controls small">load<br />prop</span>
+        </div>
+    </div>
+    <div class="tooltip">
+        <div id="randomContainer">
+            <button id="randomize" tabindex="-1">
+                <div class="icon">⚄</span>
+            </button>
+        </div>
+        <span class="tooltiptext controls small">random<br />values</span>
+    </div>
+    <div class="tooltip">
+        <div id="hideSegmentsContainer">
+            <button id="hideSegments" tabindex="-1">
+                <div class="icon">👀</span>
+            </button>
+        </div>
+        <span id="segmentsTip" class="tooltiptext controls small">toggle<br />segments</span>
+    </div>
+</div>
+<div class="propControls">
+    <ul></ul>
+</div>
+
+
+<style>
+    #sendPropTo {
+        display: none !important;
+    }
+    #filterList {
+        padding: 3px;
+        margin-left: 1vw;
+        margin-right: 1vw;
+        width: 15vw;
+    }
+
+    .tooltip {
+        border: none;
+    }
+
+    span.tooltiptext.controls {
+        width: 66px;
+        top: -40px;
+        height: 21px;
+        left: 50px;
+        font-size: 12px;
+    }
+
+    span#segmentsTip.tooltiptext.controls {
+        width: 66px;
+        top: -40px;
+        height: 21px;
+        left: 85px;
+        font-size: 12px;
+    }
+
+
+    span.desc {
+        color: var(--altColor);
+    }
+
+    button {
+        margin-left: 10px;
+        height: 23px;
+        width: 23px;
+    }
+
+    .prop {
+        /*padding-top: 5px;*/
+        /*margin-left: 37px;*/
+        margin-left: 1vw;
+        width: 70vw;
+        /*display: contents;*/
+    }
+
+    .propDataType {
+        height: 23px;
+    }
+
+    .values {
+        width: 18vw;
+    }
+
+    .propControls {
+        margin-top: 10px;
+    }
+
+    button#duplicateProp span {
+        left: -3px;
+        position: relative;
+    }
+
+    ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        list-style-type: none;
+        /*padding-left: 0px;*/
+    }
+
+    li {
+        text-align: center;
+        font-family: monospace;
+    }
+
+    .valueOutput {
+        text-align: center;
+    }
+
+    /*RANDOMIZER*/
+
+    #randomContainer {
+        display: inline;
+        position: relative;
+    }
+
+    #randomize {
+        display: none;
+        position: absolute;
+        font-size: 22px;
+        /*-webkit-user-select: none;*/
+        left: 3px;
+
+    }
+
+    #randomize div.icon {
+        position: absolute;
+        top: -5px;
+        left: 3px;
+    }
+
+
+    #randomize:active {
+        -webkit-filter: invert(100%)
+    }
+
+
+    #randomize.visible {
+        display: inline;
+    }
+
+
+    /*HIDESEG*/
+    #hideSegmentsContainer {
+        display: inline;
+        position: relative;
+    }
+
+    #hideSegments {
+        display: none;
+        position: absolute;
+        font-size: 13px;
+        /* -webkit-user-select: none; */
+        left: 38px;
+
+    }
+
+    #hideSegments div.icon {
+        position: absolute;
+        top: -2px;
+        left: 2px;
+    }
+
+
+    #hideSegments:active {
+        -webkit-filter: invert(100%)
+    }
+
+
+    #hideSegments.visible {
+        display: inline;
+    }
+
+    .inverted {
+        -webkit-filter: invert(100%)
+    }
+
+
+
+    .highlight {
+        background-color: var(--highlightText);
+    }
+
+    .optionsWrapper {
+        display: inline;
+    }
+
+    #eventOptions {}
+
+    .userPropLabel {
+        color: var(--primary);
+    }
+
+    .eventNameLabel {
+        color: var(--altColor);
+    }
+
+    .flowLabel {
+        color: var(--errors);
+        ;
+    }
+
+    .redLabel {
+        color: var(--altColor);
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #f1f1f1;
+        overflow: auto;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        margin-left: -8px;
+        margin-top: 5px;
+        text-align: left;
+        /*min-width: 300px;*/
+        min-width: 41ch;
+        max-width: 52ch;
+        white-space: break-spaces;
+        max-height: 41vh;
+    }
+
+    .dropdown-content a {
+        padding: 12px 16px;
+        text-decoration: none;
+        display: block;
+    }
+
+    .dropdown a:hover {
+        background-color: #ddd;
+    }
+
+    .show {
+        display: block;
+    }
+
+    .hide {
+        display: none !important;
+    }
+
+    a {
+        color: var(--darkText);
+        text-decoration: none;
+        opacity: .5;
+    }
+
+
+    a:hover {
+        opacity: 1;
+        /* border-bottom: 4px solid #4f44e0; */
+        border-bottom: 4px solid var(--primary);
+        padding-bottom: 3px;
+    }
+
+    /* DUPE STYLEZ */
+    /* DUPE STYLEZ */
+    :root {
+        --primary: #4f44e0;
+        --lightText: #fff;
+        --darkText: #2a2a2f;
+        --greyText: #f6f6f6;
+        --highlightText: #ffd209;
+        --backgroundGrey: #f6f6f6;
+        --white: #ffffff;
+        --altColor: #ff7557;
+        --redAlert: rgba(227, 79, 47, 0.4);
+        --errors: rgba(227, 79, 47, 1);
+    }
+
+    @font-face {
+        font-family: 'bold';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-bold-pro.woff2');
+        /*URL to font*/
+    }
+
+    @font-face {
+        font-family: 'medium';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-medium-pro.woff2');
+        /*URL to font*/
+    }
+
+    @font-face {
+        font-family: 'mono';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-mono-regular-pro.woff2');
+        /*URL to font*/
+    }
+
+    @font-face {
+        font-family: 'regular';
+        /*a name to be used later*/
+        src: url('../fonts/apercu-regular-pro.woff2');
+        /*URL to font*/
+    }
+
+
+
+    * {
+        font-family: 'regular';
+    }
+
+    body {
+        background-color: var(--backgroundGrey);
+    }
+
+    .invalid {
+        background-color: var(--redAlert) !important;
+    }
+
+    /*tool tips*/
+    .tooltip {
+        position: relative;
+        display: inline;
+        /* border-bottom: 1px dotted black; */
+    }
+
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 400px;
+        background-color: #555;
+        color: #fff;
+        text-align: center;
+        border-radius: 6px;
+        padding: 5px 0;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -60px;
+        max-width: 400px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-weight: 100 !important;
+    }
+
+    .tooltiptext.small {
+        font-size: 14px;
+        font-weight: 100 !important;
+    }
+
+    .tooltip .tooltiptext.small::after {
+        border: none !important;
+    }
+
+    .tooltip .tooltiptext::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -5px;
+        border-width: 5px;
+        border-style: solid;
+        border-color: #555 transparent transparent transparent;
+    }
+
+    .tooltip:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    h1 .tooltip {
+        border: none;
+    }
+
+
+    .tooltip .tooltiptext.optionTip {
+        width: 150px;
+    }
+
+
+    a {
+        cursor: pointer;
+    }
+
+    .dropdown-content a:active {
+        -webkit-filter: invert(100%);
+        background-color: var(--white);
+    }
+
+    /* sliders */
+
+    /*small*/
+
+    input[type='range'] {
+        overflow: hidden;
+        width: 90px;
+        height: 16px;
+        -webkit-appearance: none;
+        background-color: var(--altColor);
+    }
+
+    input[type='range']::-webkit-slider-runnable-track {
+        height: 16px;
+        -webkit-appearance: none;
+        color: var(--primary);
+        margin-top: -1px;
+    }
+
+    input[type='range']::-webkit-slider-thumb {
+        width: 10px;
+        -webkit-appearance: none;
+        height: 16px;
+        cursor: ew-resize;
+        background: var(--darkText);
+        box-shadow: -80px 0 0 80px var(--primary);
+    }
+
+    /* big */
+    input.big[type='range'] {
+        overflow: hidden;
+        width: 48vw;
+        height: 16px;
+        -webkit-appearance: none;
+        background-color: var(--altColor);
+    }
+
+    input.big[type='range']::-webkit-slider-runnable-track {
+        height: 16px;
+        -webkit-appearance: none;
+        color: var(--primary);
+        margin-top: -1px;
+    }
+
+    input.big[type='range']::-webkit-slider-thumb {
+        width: 10px;
+        -webkit-appearance: none;
+        height: 16px;
+        cursor: ew-resize;
+        background: var(--darkText);
+        box-shadow: -500px 0 0 500px var(--primary);
+    }
+
+    button {
+        cursor: pointer;
+    }
+</style>

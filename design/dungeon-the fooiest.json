@@ -1,0 +1,212 @@
+﻿{
+  "config": {
+    "name": "the fooiest",
+    "token": "2c1e038736abe17a9160d1b7b504c396",
+    "secret": "9f40949bbc2c106ab0d669a801da080c",
+    "seed": "i am the seed",
+    "size": "medium",
+    "algo": "predictablePolly",
+    "startDate": "2021-03-01",
+    "serviceAcct": "makeStuff.fc68e7.mp-service-account",
+    "pass": "tUL9LLYJssZNq6hTFmazTjZ85fgizUby",
+    "endDate": "2021-04-06"
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "96",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "the foo cohort",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 11,
+          "dailyChance": 58
+        },
+        "events": [
+          {
+            "eventName": "foo"
+          },
+          {
+            "eventName": "boo"
+          },
+          {
+            "eventName": "doo"
+          }
+        ]
+      },
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "5",
+            "isFirstTime": true,
+            "flowName": "start"
+          },
+          "events": [
+            {
+              "eventName": "ONE"
+            },
+            {
+              "eventName": "TWO"
+            },
+            {
+              "eventName": "THREE"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "doo stuff"
+          },
+          "events": [
+            {
+              "eventName": "A"
+            },
+            {
+              "eventName": "B"
+            },
+            {
+              "eventName": "C"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "75",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "moar stuff"
+          },
+          "events": [
+            {
+              "eventName": "D"
+            },
+            {
+              "eventName": "E"
+            },
+            {
+              "eventName": "F"
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "23",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "the bar cohort",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 37,
+          "dailyChance": 93
+        },
+        "events": [
+          {
+            "eventName": "bar"
+          },
+          {
+            "eventName": "smar"
+          },
+          {
+            "eventName": "lar"
+          }
+        ]
+      },
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": true,
+            "flowName": "start"
+          },
+          "events": [
+            {
+              "eventName": "ONE"
+            },
+            {
+              "eventName": "TWO"
+            },
+            {
+              "eventName": "THREE"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "40",
+            "chaosRate": "40",
+            "isFirstTime": false,
+            "flowName": "doo stuff"
+          },
+          "events": [
+            {
+              "eventName": "G"
+            },
+            {
+              "eventName": "H"
+            },
+            {
+              "eventName": "I"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "75",
+            "chaosRate": "75",
+            "isFirstTime": false,
+            "flowName": "moar stuff"
+          },
+          "events": [
+            {
+              "eventName": "J"
+            },
+            {
+              "eventName": "K"
+            },
+            {
+              "eventName": "L"
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    }
+  ]
+}

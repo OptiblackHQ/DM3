@@ -1,0 +1,251 @@
+<!-- master styles -->
+<link rel="stylesheet" href="./css/globals.css">
+
+<div id="groupsWrapper">
+    <div class="group">
+        <div class="groupOptions">
+            <ul>
+                <div>
+                    <span class="label">group key
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">
+                                the mixpanel project's group key
+                            </span>
+                        </div>
+                    </span>
+                    <br />
+                    <input type="text" id="groupKey" placeHolder="company_id" />
+                </div>
+                <div>
+                    <span class="label">entity name
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">
+                                what the group represents
+                            </span>
+                        </div>
+                    </span>
+                    <br />
+                    <input type="text" id="groupName" placeHolder="company" />
+                </div>
+                <div>
+                    <span class="label">group profile $name
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">
+                                what should be used for group profile $name
+                            </span>
+                        </div>
+                    </span>
+                    <br />
+                    <select name="groupNameValue" id="groupNameValue">
+                        <option value="companies">random companies</option>
+                        <option value="entity">${entity} #{random number}</option>
+                        <option value="other">other (specify $name prop)</option>
+                    </select>
+                </div>
+                <div>
+                    <span class="label">cardinality
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">
+                                how many unique groups (1 - 10,000)
+                            </span>
+                        </div>
+                    </span>
+                    <br />
+                    <input type="range" min="1" max="10000" value="1000" id="groupCardinality">
+                    <div class="sliderValueLabel"></div>
+                </div>
+                <div id="helpfulGroupProps">
+                    <span class="label">add helpful default props
+                        <div class="tooltip">?
+                            <span class="tooltiptext small optionTip">
+                                add $created and $last_seen to group profiles
+                            </span>
+                        </div>
+                    </span>
+                    <label class="switch">
+                        <input type="checkbox" id="groupHelpfulProps" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </ul>
+        </div>
+        <button id="addGroupProp">+ add prop</button>
+        <button id="deleteGroup">- delete group</button>
+        <button id="randomizeEverything" class="batchButton"><span>⚄</span></button>
+        <button id="foldToggleAll" class="batchButton"><span>👀</span></button>
+        <div class="groupProps">
+            <ul>
+                <single-prop></single-prop>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    h1 {
+        padding-left: 12px;
+        color: var(--primary);
+        font-size: 25px;
+        display: inline-block;
+        font-weight: 100;
+    }
+
+    button {
+        margin-left: 15px;
+    }
+
+    #helpfulGroupProps {
+        display: grid;
+    }
+
+    button#addGroupProp {
+        margin-left: 3%;
+        margin-top: 15px;
+    }
+
+    .sliderValueLabel {
+        padding-left: 25px;
+    }
+
+    #groupsWrapper {
+        display: flex;
+        flex-direction: row;
+        padding-left: 20px;
+        padding-right: 20px;
+        width: 93%;
+        background-color: var(--white);
+        border: 1px solid #e9e9e9;
+        border-radius: 10px;
+        margin-top: 18px;
+        margin: auto auto;
+    }
+
+    div.groupOptions {
+        margin-top: 13px;
+        background-color: var(--backgroundGrey);
+        padding: 10px 10px;
+        width: 100%;
+        margin-left: 4%;
+        border: 1px solid #e9e9e9;
+        border-radius: 10px;
+    }
+
+    div.groupOptions ul {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+
+    ul {
+        display: grid;
+        padding-inline-start: 0px;
+    }
+
+    .group {
+        width: 90%;
+    }
+
+
+    /* SLIDER toggle */
+
+    /* The switch - the box around the slider */
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 19px;
+        margin-left: 25%;
+    }
+
+    /* Hide default HTML checkbox */
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    /* The slider */
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 11px;
+        width: 11px;
+        left: 3px;
+        bottom: 4px;
+        background-color: white;
+        -webkit-transition: .4s;
+        transition: .4s;
+    }
+
+    input:checked+.slider {
+        background-color: var(--primary);
+    }
+
+    input:focus+.slider {
+        box-shadow: 0 0 1px #2196F3;
+    }
+
+    input:checked+.slider:before {
+        -webkit-transform: translateX(20px);
+        -ms-transform: translateX(20px);
+        transform: translateX(20px);
+    }
+
+    /* Rounded sliders */
+    .slider.round {
+        border-radius: 34px;
+    }
+
+    .slider.round:before {
+        border-radius: 50%;
+    }
+
+    .batchButton:hover {
+        opacity: 1 !important;
+    }
+
+    .batchButton span:hover {
+        opacity: 1 !important;
+    }
+
+    #foldToggleAll {
+        width: 29px;
+        opacity: .5;
+        font-size: 10px;
+    }
+
+    #foldToggleAll span {
+        margin-left: -4px;
+    }
+
+    #randomizeEverything span {
+        font-size: 14px;
+    }
+
+    #randomizeEverything {
+        width: 29px;
+        opacity: .5;
+
+    }
+
+    #randomizeEverything:active {
+        -webkit-filter: invert(100%)
+    }
+
+    .inverted {
+        -webkit-filter: invert(100%)
+    }
+</style>

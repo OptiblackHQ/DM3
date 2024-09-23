@@ -1,0 +1,134 @@
+exCreate.8a80f8.mp-service-account
+erYcJ3yfUfhKwDjGkejA6t8qY3zP4zPL
+
+
+CREATE PROJECT
+curl 'https://mixpanel.com/api/app/organizations/687784/create-project' \
+  -H 'authority: mixpanel.com' \
+  -H 'sec-ch-ua: " Not A;Brand";v="99", "Chromium";v="96", "Google Chrome";v="96"' \
+  -H 'authorization: Session' \
+  -H 'x-csrftoken: J28zZqPcI56tD6dTKJHCNgj40pBQEem4PY40VXMUGTfV3VDceQXWjRefwkwJDI1m' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'content-type: text/plain;charset=UTF-8' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'accept: */*' \
+  -H 'origin: https://mixpanel.com' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'referer: https://mixpanel.com/report/2038032/settings/' \
+  -H 'accept-language: en-US,en;q=0.9' \
+  
+  --data-raw '{"cluster_id":1,"project_name":"from the UI","timezone_id":404}' \
+  --compressed
+
+response:
+{
+    "status": "ok",
+    "results":
+    {
+        "all_users_role": null,
+        "api_secret": "482a87961db96ed91dab639c094093cf",
+        "api_key": null,
+        "creator": "Krivitzky, Aaron",
+        "date_created": "2021-12-17T05:23:09.712",
+        "domain": "mixpanel.com",
+        "id": 2604201,
+        "name": "from the UI",
+        "people_tallies": 0,
+        "role": null,
+        "teams": [],
+        "tallies": 0,
+        "mtu_tallies": 0,
+        "token": "136de1db63d96f24f3781b31e3435971",
+        "time_removed": null,
+        "timezone_name": "US/Pacific",
+        "users": [],
+        "url": ""
+    }
+}
+
+
+ADD USERS TO PROJECT:
+curl 'https://mixpanel.com/organizations/687784/add-users-to-project/' \
+  -H 'authority: mixpanel.com' \
+  -H 'sec-ch-ua: " Not A;Brand";v="99", "Chromium";v="96", "Google Chrome";v="96"' \
+  -H 'authorization: Session' \
+  -H 'x-csrftoken: J28zZqPcI56tD6dTKJHCNgj40pBQEem4PY40VXMUGTfV3VDceQXWjRefwkwJDI1m' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'content-type: text/plain;charset=UTF-8' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'accept: */*' \
+  -H 'origin: https://mixpanel.com' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'referer: https://mixpanel.com/report/2038032/settings/' \
+  -H 'accept-language: en-US,en;q=0.9' \  
+  --data-raw '{"isInviteRequestAcceptance":false,"id":2604201,"users":[{"email":"akrivit@gmail.com","role":"admin"}]}' \
+  --compressed
+
+response:
+{
+    "status": "ok",
+    "results":
+    {
+        "success": true,
+        "invited_count": 0,
+        "added_count": 1
+    }
+}
+
+
+SET PERMISSIONS
+curl 'https://mixpanel.com/organizations/687784/project-permissions' \
+  -H 'authority: mixpanel.com' \
+  -H 'sec-ch-ua: " Not A;Brand";v="99", "Chromium";v="96", "Google Chrome";v="96"' \
+  -H 'authorization: Session' \
+  -H 'x-csrftoken: J28zZqPcI56tD6dTKJHCNgj40pBQEem4PY40VXMUGTfV3VDceQXWjRefwkwJDI1m' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'accept: */*' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'referer: https://mixpanel.com/report/2038032/settings/' \
+  -H 'accept-language: en-US,en;q=0.9' \
+  --compressed
+
+response:
+
+{
+    "status": "ok",
+    "results":
+    {
+        "projects":
+        {
+            "1048759": ["edit_locked_created_entity", "delete_members", "edit_ab_testing", "edit_locked_entity", "edit_notifications", "lock_created_entity", "edit_surveys", "lock_entity", "edit_userroles", "invite_admin", "edit_entity_created_by_others", "invite_analyst", "manage_workspaces", "reset_api_key", "reset_project", "write_custom_properties", "transfer_project", "change_notification_api_keys", "change_predict_event", "edit_project_security", "manage_sensitive_data", "modify_guest_access", "create_service_account", "delete_service_account", "write_bookmarks", "view_usage_analytics", "write_lookup_tables", "write_codeless", "write_customevents", "write_lookup_tables_mapping", "pin_dashboards", "write_typed_bookmarks", "invite_consumer", "manage_project_public_dashboard_settings", "import_events", "write_autotrack", "delete_org", "delete_profile_explore", "hide_events_properties", "access_dashboard_email_digests", "write_profile_explore", "write_dashboards", "manage_discoverability", "write_data_definitions", "write_cohorts", "edit_integrations", "data_retrieval", "data_deletion", "delete_project", "update_org", "view_base_reports", "add_user", "delete_team", "create_team", "delete_user", "add_member_to_team", "add_project_to_team", "update_team", "delete_user_from_team", "delete_project_from_team", "access_project_settings", "create_project", "edit_project_info", "update_org_billing", "update_user", "edit_project_autotrack", "view_project_secret", "add_user_to_project", "view_org_projects", "view_org_teams", "view_org_users", "view_org_data_privacy", "view_organization_settings", "write_annotations", "request_gdpr_data", "drop_events_properties", "merge_events_properties", "write_custom_alerts", "write_data_definition_schema", "view_ab_testing", "view_notifications", "download_csv_data", "edit_created_entity_visibility", "edit_entity_visibility"],            
+        }
+    }
+}
+
+
+DO SOMETHING ???
+curl 'https://mixpanel.com/organizations/687784/projects/?include_session_settings=true&include_time_period_settings=true&include_project_featureflags=true&include_project_usage_data=true' \
+  -H 'authority: mixpanel.com' \
+  -H 'sec-ch-ua: " Not A;Brand";v="99", "Chromium";v="96", "Google Chrome";v="96"' \
+  -H 'authorization: Session' \
+  -H 'x-csrftoken: J28zZqPcI56tD6dTKJHCNgj40pBQEem4PY40VXMUGTfV3VDceQXWjRefwkwJDI1m' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/96.0.4664.93 Safari/537.36' \
+  -H 'sec-ch-ua-platform: "macOS"' \
+  -H 'accept: */*' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'referer: https://mixpanel.com/report/2038032/settings/' \
+  -H 'accept-language: en-US,en;q=0.9' \
+  --compressed
+
+ response:
+

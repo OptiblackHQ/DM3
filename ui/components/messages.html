@@ -1,0 +1,37 @@
+<!-- master styles -->
+<link rel="stylesheet" href="./css/globals.css">
+
+<div id="container">
+    <span id="missingData" class="error">you have some empty fields or bad syntax; they are highlighted in red; fix them and try again<br/>note: every cohort needs at least <strong>one journey</strong> OR <strong>one random event</strong></span>
+    <span id="noCohorts" class="error">you need at least one cohort in a dungeon; you currently have none</span>
+    <span id="dungeonRunning" class="message">your dungeon is running locally<br/>check your terminal to see when it's finished</span>
+    <span id="dungeonComplete" class="message">your dungeon is complete<br/>check your mixpanel project</span><br/>
+</div>
+
+<style>
+.error {
+    color: var(--errors);
+    display: none;
+}
+
+.message {
+    color: var(--primary);
+    display: none;
+}
+
+#container {
+    position: fixed;
+    top: 120px;
+    margin-left: 30%;
+    display: none;
+
+}
+
+.hide {
+    display: none !important;
+}
+
+.visible {
+    display: block !important;
+}
+</style>

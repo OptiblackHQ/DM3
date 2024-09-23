@@ -1,0 +1,142 @@
+<!-- master styles -->
+<link rel="stylesheet" href="../css/globals.css">
+
+<div id="container">
+    <div class="cohort">
+        <div id="singleCohortControls">
+            <button id="collapseCohort">collapse/expand</button>
+            <button id="duplicateCohort">duplicate</button>
+            <button id="deleteCohort">delete</button>
+        </div>
+        <span id="userEnteredCohortName"></span>
+        <div id="cohortAllData">
+            <div id="cohortMeta" class="section">
+                <cohort-meta></cohort-meta>
+            </div>
+            <div id="cohortFlows" class="section">
+                <div id="allFlows">
+                    <h1>
+                        <div class="tooltip">Journeys
+                            <span class="tooltiptext small">journeys are events done IN A SPECIFC ORDER (think funnels!)<br />two types of journeys exist: "first-time" and usage
+                            </span>
+                        </div>
+                    </h1>
+                    <button id="addFlow">+ add journey</button>                    
+                    <button id="collapseAllFlows">collapse all</button>
+                    <button id="expandAllFlows">expand all</button>                    
+                    <ul>
+                        <!-- <cohort-flow></cohort-flow> -->
+                    </ul>
+                </div>
+            </div>
+            <div id="cohortRandom" class="section">
+                <cohort-random></cohort-random>
+            </div>
+            <div id="cohortGlobalProps" class="section">
+                <cohort-global-props></cohort-global-props>
+            </div>
+            <div id="cohortPeople" class="section">
+                <cohort-people></cohort-people>
+            </div>
+            <div id="cohortGroups" class="section">
+                <div id="allGroups">
+                    <h1>
+                        <div class="tooltip">Group Analytics
+                            <span class="tooltiptext small">place users in 'groups'<br />build profiles for each group
+                            </span>
+                        </div>
+                    </h1><button id="addGroup">+ add group</button> <span class="desc">note: <a href="https://help.mixpanel.com/hc/en-us/articles/360025333632-Group-Analytics#implementation" target="_window">create your group keys</a> BEFORE running!</span>
+                    <ul>
+                        <!-- <cohort-group></cohort-group> -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+#container {
+    background-color: var(--backgroundGrey);
+    margin-top: 20px;
+    padding-top: 20px;
+    border: 1px solid #e9e9e9;
+    border-radius: 10px;
+    padding-bottom: 38px;
+}
+
+div#allFlows ul {
+    padding-left: 0px;
+    display: grid;
+    white-space: nowrap;
+
+}
+
+div#allGroups ul {
+    padding-left: 0px;
+    display: grid;
+}
+
+ul cohort-flow {
+    padding-bottom: 10px;
+}
+
+ul cohort-group {
+    padding-bottom: 10px;
+}
+
+#container.collapsed {
+    height: 0px;
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+
+.section {
+    padding-bottom: 10px;
+}
+
+#cohortAllData {
+    display: flex;
+    flex-direction: column;
+}
+
+#singleCohortControls {
+    display: flex;
+    justify-content: space-evenly;
+    margin-left: 58%;
+}
+
+#allFlows {
+    width: 100%;
+}
+
+h1 {
+    padding-left: 12px;
+    color: var(--primary);
+    font-size: 25px;
+    display: inline-block;
+    font-weight: 100;
+}
+
+button {
+    margin-left: 15px;
+}
+
+span.desc {
+    font-size: 16px;
+    padding-left: 2%;
+    color: var(--darkText);
+}
+
+
+#userEnteredCohortName {
+    color: var(--darkText);
+    opacity: 1;
+    position: absolute;
+    font-size: 31px;
+    padding-left: 14px;
+    margin-top: -36px;
+    font-weight: 600;
+}
+</style>

@@ -1,0 +1,82 @@
+<div id="container">
+    <div id="title">
+        <h1 id="globalConfig">Link to Salesforce Opportunity</h1>
+        <span id="isGood" class="invisible">✅</span>
+        <span id="isBad" class="invisible">🚫</span>
+    </div>
+    <input type="text" placeholder="https://mixpanel.my.salesforce.com/0063q0000112IGA (optional, but do it!)" id="sfdcOpp" />
+    <span id="oppName"></span>
+    <div class="idmgmt">
+        <span id="idStatement"></span><br/><br/>
+        <button id="idChange">that's not me</button>
+    </div>
+
+</div>
+
+<style>
+    #title {
+        /* display: none; */
+    }
+
+    #sfdcOpp {
+        /* display: none; */
+    }
+
+    #oppName {
+        /* display: none; */
+    }
+    .idmgmt {
+        position: absolute;
+        margin-top: 1%;
+        margin-left: 4%;
+        z-index: 10;
+    }
+
+    .invalid {
+        background-color: var(--highlightText);
+    }
+
+    .valid {
+        background-color: var(--lumo-success-color-50pct);
+
+    }
+
+    .invisible {
+        display: none;
+    }
+
+    #title {
+        margin-top: 1%;
+        margin-bottom: 8px;
+    }
+
+    #container {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 20px;
+        align-content: center;
+        flex-wrap: wrap;
+    }
+
+    h1 {
+        color: var(--primary);
+        font-size: 25px;
+        display: inline;
+        padding-right: 23px;
+    }
+
+    input {
+        width: 45vw;
+        border-radius: var(--lumo-border-radius);
+        background-color: var(--lumo-contrast-10pct);
+        padding: 0 calc(0.375em + var(--lumo-border-radius) / 4 - 1px);
+        font-weight: 500;
+        line-height: 3;
+        position: relative;
+        cursor: text;
+        box-sizing: border-box;
+        border: none;
+        font-size: 14px;
+    }
+</style>

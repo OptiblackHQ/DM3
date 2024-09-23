@@ -1,0 +1,3242 @@
+﻿{
+  "config": {
+    "name": "Ecommerce Marketplace",
+    "token": "b4a8466b744bf65310c346f82865848f",
+    "secret": "7f181667fd4d49f20544207012cd27b0",
+    "seed": "ecommerce",
+    "size": "medium",
+    "algo": "predictablePolly",
+    "startDate": "2021-02-19",
+    "endDate": "2021-03-23"
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "75",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "Buyer",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 22,
+          "dailyChance": 83
+        },
+        "events": [
+          {
+            "eventName": "Click Banner",
+            "properties": [
+              {
+                "propName": "Banner Category",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "Promotion",
+                    "frequency": "19"
+                  },
+                  {
+                    "value": "Free Shipping",
+                    "frequency": "4"
+                  },
+                  {
+                    "value": "Information",
+                    "frequency": "22"
+                  },
+                  {
+                    "value": "Brand Sale",
+                    "frequency": "32"
+                  }
+                ]
+              },
+              {
+                "propName": "Banner Name",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "Black Friday Sale",
+                    "frequency": "30"
+                  },
+                  {
+                    "value": "Buy above $100 to get Free Shipping",
+                    "frequency": "36"
+                  },
+                  {
+                    "value": "Earn Points with your Credit Card",
+                    "frequency": "40"
+                  },
+                  {
+                    "value": "Dyson Anniversary Sale",
+                    "frequency": "34"
+                  }
+                ]
+              },
+              {
+                "propName": "Banner Placement",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "Carousel",
+                    "frequency": "38"
+                  },
+                  {
+                    "value": "Homepage Brand Section",
+                    "frequency": "12"
+                  },
+                  {
+                    "value": "Homepage Sidebar",
+                    "frequency": "25"
+                  },
+                  {
+                    "value": "Shopping Cart",
+                    "frequency": "8"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "eventName": "Apply Membership",
+            "properties": [
+              {
+                "propName": "Membership Application Date",
+                "dataType": "date",
+                "values": {
+                  "first": "2021-01-01",
+                  "last": "2021-03-30",
+                  "middle": "2021-02-10"
+                }
+              },
+              {
+                "propName": "Membership Type",
+                "dataType": "string",
+                "values": [
+                  {
+                    "value": "Free",
+                    "frequency": "41"
+                  },
+                  {
+                    "value": "Silver",
+                    "frequency": "22"
+                  },
+                  {
+                    "value": "Platinum",
+                    "frequency": "12"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Lifetime Value",
+          "dataType": "number",
+          "values": {
+            "min": 600,
+            "max": 2000,
+            "median": "1354",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Lifetime Purchase",
+          "dataType": "number",
+          "values": {
+            "min": 0,
+            "max": 12,
+            "median": "5",
+            "allowDecimals": false
+          }
+        },
+        {
+          "propName": "Gender",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Male",
+              "frequency": "21"
+            },
+            {
+              "value": "Female",
+              "frequency": "39"
+            }
+          ]
+        },
+        {
+          "propName": "Birthday",
+          "dataType": "date",
+          "values": {
+            "first": "1987-01-01",
+            "last": "2006-01-01",
+            "middle": "1996-01-11"
+          }
+        },
+        {
+          "propName": "Membership Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Free",
+              "frequency": "45"
+            },
+            {
+              "value": "Silver",
+              "frequency": "14"
+            },
+            {
+              "value": "Platinum",
+              "frequency": "3"
+            }
+          ]
+        },
+        {
+          "propName": "User Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Buyer",
+              "frequency": "50"
+            }
+          ]
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "37",
+            "chaosRate": "37",
+            "isFirstTime": false,
+            "flowName": "Shopping Funnel Standard"
+          },
+          "events": [
+            {
+              "eventName": "View Homepage",
+              "properties": [
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Shop",
+              "properties": [
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "31"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "35"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Item Detail Page",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 5,
+                    "max": 500,
+                    "median": "130",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "11"
+                    }
+                  ]
+                },
+                {
+                  "propName": "On Sale?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Brand",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "View From",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Search",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Homepage",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Recommendation",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Campaign Banner",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Stock Available?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "10"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Add Item to Cart",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 100,
+                    "median": "49",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "11"
+                    }
+                  ]
+                },
+                {
+                  "propName": "On Sale?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Brand",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Quantity",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Checkout Page",
+              "properties": [
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "8",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 8,
+                    "max": 350,
+                    "median": "246",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Item Names",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "48"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "13"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Brands",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Categories",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "40"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Discount Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 30,
+                    "max": 200,
+                    "median": "119",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Fill Shipping Details",
+              "properties": [
+                {
+                  "propName": "Shipping Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Standard",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "Express",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "Free Shipping",
+                      "frequency": "12"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Shipping Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 0,
+                    "max": 10,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Fill Payment Details",
+              "properties": [
+                {
+                  "propName": "Payment Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Credit Card",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Paypal",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Cash on Delivery",
+                      "frequency": "10"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Complete Checkout",
+              "properties": [
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "5",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 3,
+                    "max": 300,
+                    "median": "176",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Item Names",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Brands",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Categories",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Discount Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 0,
+                    "max": 20,
+                    "median": "10",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Payment Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Credit Card",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Paypal",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Cash on Delivery",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Shipping Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "5",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Contains Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "10"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Voucher Code Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "9"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "40"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Voucher Code",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "welcome10",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "spring15",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "winter10",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "birthday20",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "blackfridaysale",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Discount Value",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "5%",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "10%",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "15%",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "20%",
+                      "frequency": "5"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Status",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Success",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "Failed",
+                      "frequency": "5"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Item Purchase",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "4"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "2"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "12"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "12"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "13"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "41"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "40"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Single Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 130,
+                    "max": 150,
+                    "median": "142",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "7"
+                    }
+                  ]
+                },
+                {
+                  "propName": "On Sale?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "38"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Brand",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "35"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Quantity",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "5",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "GMV (Gross Merchandise Value)",
+                  "dataType": "number",
+                  "values": {
+                    "min": 5,
+                    "max": 500,
+                    "median": "201",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "(NMV) Net Merchandise Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 2,
+                    "max": 350,
+                    "median": "142",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Review Item",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "31"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "27"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "50",
+            "isFirstTime": true,
+            "flowName": "Registration Funnel"
+          },
+          "events": [
+            {
+              "eventName": "View Homepage"
+            },
+            {
+              "eventName": "Start Registration"
+            },
+            {
+              "eventName": "Complete Registration",
+              "properties": [
+                {
+                  "propName": "Registration Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Online",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "In-Store",
+                      "frequency": "14"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Store ID",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5000,
+                    "median": "2501",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "50",
+            "isFirstTime": false,
+            "flowName": "Return/Exchange Flow"
+          },
+          "events": [
+            {
+              "eventName": "Start Exchange"
+            },
+            {
+              "eventName": "Exchange Details",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "38"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "37"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Quantity",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Reason",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Damaged Item",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Item does not fit",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Change of Mind",
+                      "frequency": "28"
+                    },
+                    {
+                      "value": "Wrong Item",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Poor Quality",
+                      "frequency": "18"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Complete Exchange",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "38"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "10"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "37"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Quantity",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "5",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Reason",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Damaged Item",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Item does not fit",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Change of Mind",
+                      "frequency": "28"
+                    },
+                    {
+                      "value": "Wrong Item",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Poor Quality",
+                      "frequency": "18"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "37",
+            "chaosRate": "37",
+            "isFirstTime": false,
+            "flowName": "Shopping Funnel from Search"
+          },
+          "events": [
+            {
+              "eventName": "View Homepage",
+              "properties": [
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "22"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Search",
+              "properties": [
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "31"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "35"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Search Results",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "42"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "8"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Search Keywords",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Dyson",
+                      "frequency": "41"
+                    },
+                    {
+                      "value": "Bose Speaker",
+                      "frequency": "35"
+                    },
+                    {
+                      "value": "Lancome Serum",
+                      "frequency": "30"
+                    },
+                    {
+                      "value": "Hair Tonic",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "Switch Controllers",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "PS4",
+                      "frequency": "44"
+                    },
+                    {
+                      "value": "Hair wax",
+                      "frequency": "10"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Item Detail Page",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 100,
+                    "median": "68",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "11"
+                    }
+                  ]
+                },
+                {
+                  "propName": "On Sale?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Brand",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "View From",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Search",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Homepage",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Recommendation",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Campaign Banner",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Stock Available?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "10"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "26"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Add Item to Cart",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "29"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 3,
+                    "max": 300,
+                    "median": "152",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "11"
+                    }
+                  ]
+                },
+                {
+                  "propName": "On Sale?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "42"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Brand",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "14"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "33"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Quantity",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "View Checkout Page",
+              "properties": [
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "6",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 3,
+                    "max": 1200,
+                    "median": "602",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Item Names",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "24"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "48"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "13"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Brands",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Categories",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "40"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Discount Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 0,
+                    "max": 10,
+                    "median": "5",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "46"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "50"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Fill Shipping Details",
+              "properties": [
+                {
+                  "propName": "Shipping Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Standard",
+                      "frequency": "32"
+                    },
+                    {
+                      "value": "Express",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "Free Shipping",
+                      "frequency": "12"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Shipping Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Fill Payment Details",
+              "properties": [
+                {
+                  "propName": "Payment Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Credit Card",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Paypal",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "Cash on Delivery",
+                      "frequency": "10"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Complete Checkout",
+              "properties": [
+                {
+                  "propName": "Cart Size",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "5",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 3,
+                    "max": 250,
+                    "median": "143",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Cart Item Names",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Brands",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Item Categories",
+                  "dataType": "list",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Cart Discount Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 0,
+                    "max": 8,
+                    "median": "4",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Payment Method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Credit Card",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Paypal",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Bank Transfer",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Cash on Delivery",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Shipping Amount",
+                  "dataType": "number",
+                  "values": {
+                    "min": 0,
+                    "max": 15,
+                    "median": "2",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Contains Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "10"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Voucher Code Used?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "9"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "40"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Voucher Code",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "welcome10",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "spring15",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "winter10",
+                      "frequency": "16"
+                    },
+                    {
+                      "value": "birthday20",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "blackfridaysale",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Discount Value",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "5%",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "10%",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "15%",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "20%",
+                      "frequency": "5"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Payment Status",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Success",
+                      "frequency": "45"
+                    },
+                    {
+                      "value": "Failed",
+                      "frequency": "5"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Item Purchase",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "4"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "2"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "12"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Category",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Electronics",
+                      "frequency": "12"
+                    },
+                    {
+                      "value": "Fashion",
+                      "frequency": "13"
+                    },
+                    {
+                      "value": "Food",
+                      "frequency": "41"
+                    },
+                    {
+                      "value": "Supplements",
+                      "frequency": "40"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Single Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 3,
+                    "max": 100,
+                    "median": "55",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Recommended Item?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "39"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "7"
+                    }
+                  ]
+                },
+                {
+                  "propName": "On Sale?",
+                  "dataType": "bool",
+                  "values": [
+                    {
+                      "value": "true",
+                      "frequency": "8"
+                    },
+                    {
+                      "value": "false",
+                      "frequency": "38"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Brand",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Nintendo",
+                      "frequency": "7"
+                    },
+                    {
+                      "value": "Levis",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "35"
+                    },
+                    {
+                      "value": "Optimum Nutrition",
+                      "frequency": "36"
+                    },
+                    {
+                      "value": "Starbucks",
+                      "frequency": "50"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Quantity",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 10,
+                    "median": "7",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "GMV (Gross Merchandise Value)",
+                  "dataType": "number",
+                  "values": {
+                    "min": 25,
+                    "max": 1200,
+                    "median": "626",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "(NMV) Net Merchandise Value",
+                  "dataType": "number",
+                  "values": {
+                    "min": 15,
+                    "max": 500,
+                    "median": "259",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "45"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Review Item",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "21"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "31"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "27"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Rating",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 5,
+                    "median": "3",
+                    "allowDecimals": false
+                  }
+                },
+                {
+                  "propName": "Platform Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Web",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "IOS",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Android",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Mobile Web",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        }
+      ],
+      "groups": [
+        {
+          "groupKey": "Store ID",
+          "groupEntityName": "Store ID",
+          "group$NameSelection": "entity",
+          "addDefaultGroupProps": true,
+          "groupValueType": "number",
+          "groupValues": {
+            "min": 1,
+            "max": "2729",
+            "allowDecimals": false
+          },
+          "groupProfileProps": [
+            {
+              "propName": "Branch Name",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "North Branch",
+                  "frequency": "40"
+                },
+                {
+                  "value": "South Branch",
+                  "frequency": "50"
+                },
+                {
+                  "value": "East Branch",
+                  "frequency": "38"
+                },
+                {
+                  "value": "West Branch",
+                  "frequency": "1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "11",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "50",
+        "cohortName": "Merchant",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "peopleProps": [
+        {
+          "propName": "User Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Merchant",
+              "frequency": "50"
+            }
+          ]
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "50",
+            "isFirstTime": true,
+            "flowName": "Merchant Registration"
+          },
+          "events": [
+            {
+              "eventName": "Start Merchant Registration"
+            },
+            {
+              "eventName": "Fill in Merchant Details"
+            },
+            {
+              "eventName": "Merchant Verification"
+            },
+            {
+              "eventName": "Registration Complete",
+              "properties": [
+                {
+                  "propName": "Merchant Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Dyson",
+                      "frequency": "1"
+                    },
+                    {
+                      "value": "Apple",
+                      "frequency": "19"
+                    },
+                    {
+                      "value": "Nike",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Nintendo",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Aveda",
+                      "frequency": "15"
+                    },
+                    {
+                      "value": "Love Bonito",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Uniqlo",
+                      "frequency": "38"
+                    },
+                    {
+                      "value": "Philips",
+                      "frequency": "18"
+                    },
+                    {
+                      "value": "GNC",
+                      "frequency": "50"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "50",
+            "isFirstTime": false,
+            "flowName": "List Item Flow"
+          },
+          "events": [
+            {
+              "eventName": "Login"
+            },
+            {
+              "eventName": "List Item",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "4"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "46"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Stock",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "50-400",
+                      "frequency": "11"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 50,
+                    "median": "31",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Update Item Listing",
+              "properties": [
+                {
+                  "propName": "Item Name",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Iphone",
+                      "frequency": "4"
+                    },
+                    {
+                      "value": "Down Jacket",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Air Fryer",
+                      "frequency": "40"
+                    },
+                    {
+                      "value": "Hat",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Levis Jeans",
+                      "frequency": "20"
+                    },
+                    {
+                      "value": "Nintendo Switch",
+                      "frequency": "5"
+                    },
+                    {
+                      "value": "Protein Powder",
+                      "frequency": "50"
+                    },
+                    {
+                      "value": "Coffee Beans",
+                      "frequency": "46"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Stock",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "50-400",
+                      "frequency": "11"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Item Price",
+                  "dataType": "number",
+                  "values": {
+                    "min": 10,
+                    "max": 500,
+                    "median": "246",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "50",
+            "isFirstTime": false,
+            "flowName": "Check Sales Summary"
+          },
+          "events": [
+            {
+              "eventName": "View Sales Summary"
+            },
+            {
+              "eventName": "Withdraw Balance"
+            }
+          ],
+          "superProps": []
+        }
+      ]
+    }
+  ]
+}

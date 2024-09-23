@@ -1,0 +1,689 @@
+﻿{
+  "config": {
+    "name": "",
+    "token": "",
+    "secret": "",
+    "seed": "i'll learn you some teachin'",
+    "size": "small",
+    "algo": "predictablePolly",
+    "serviceAcct": "",
+    "pass": ""
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "21",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "3",
+        "chanceToBeSeenEveryDay": "93",
+        "cohortName": "Teacher",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 19,
+          "dailyChance": 96
+        },
+        "events": [
+          {
+            "eventName": "grade assignment",
+            "properties": [
+              {
+                "propName": "score",
+                "dataType": "number",
+                "values": {
+                  "min": 50,
+                  "max": 100,
+                  "median": "81",
+                  "allowDecimals": false
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Account Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Teacher",
+              "frequency": "25"
+            },
+            {
+              "value": "Admin",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "Membership Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Free",
+              "frequency": "25"
+            },
+            {
+              "value": "Basic",
+              "frequency": "25"
+            },
+            {
+              "value": "Power",
+              "frequency": "25"
+            },
+            {
+              "value": "Ultimate",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "Num Classrooms",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 10,
+            "median": "2",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "43",
+            "chaosRate": "13",
+            "isFirstTime": true,
+            "flowName": "👨‍🏫  Aquire"
+          },
+          "events": [
+            {
+              "eventName": "View Home Page"
+            },
+            {
+              "eventName": "Sign Up"
+            },
+            {
+              "eventName": "Account Created"
+            },
+            {
+              "eventName": "Profile Complete"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "56",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "✏️ Classroom Create"
+          },
+          "events": [
+            {
+              "eventName": "Log In"
+            },
+            {
+              "eventName": "Create Class",
+              "properties": [
+                {
+                  "propName": "Classroom Type",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Organic",
+                      "frequency": "74"
+                    },
+                    {
+                      "value": "Google Classroom Import",
+                      "frequency": "25"
+                    }
+                  ]
+                },
+                {
+                  "propName": "Subject",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "Art",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Science",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "English",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Spanish",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Math",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "Computer Science",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Invite Students",
+              "properties": [
+                {
+                  "propName": "Num Students",
+                  "dataType": "number",
+                  "values": {
+                    "min": 1,
+                    "max": 100,
+                    "median": "42",
+                    "allowDecimals": false
+                  }
+                }
+              ]
+            },
+            {
+              "eventName": "Add Syllabus"
+            }
+          ],
+          "superProps": []
+        }
+      ],
+      "groups": [
+        {
+          "groupKey": "classroom_id",
+          "groupEntityName": "classroom",
+          "group$NameSelection": "entity",
+          "addDefaultGroupProps": true,
+          "groupValueType": "number",
+          "groupValues": {
+            "min": 1,
+            "max": "1614",
+            "allowDecimals": false
+          },
+          "groupProfileProps": [
+            {
+              "propName": "subject",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Art",
+                  "frequency": "73"
+                },
+                {
+                  "value": "Science",
+                  "frequency": "84"
+                },
+                {
+                  "value": "English",
+                  "frequency": "83"
+                },
+                {
+                  "value": "Spanish",
+                  "frequency": "46"
+                },
+                {
+                  "value": "Math",
+                  "frequency": "77"
+                },
+                {
+                  "value": "Computer Science",
+                  "frequency": "84"
+                }
+              ]
+            },
+            {
+              "propName": "grade",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "K",
+                  "frequency": "46"
+                },
+                {
+                  "value": "1",
+                  "frequency": "92"
+                },
+                {
+                  "value": "2",
+                  "frequency": "11"
+                },
+                {
+                  "value": "3",
+                  "frequency": "69"
+                },
+                {
+                  "value": "4",
+                  "frequency": "51"
+                },
+                {
+                  "value": "5",
+                  "frequency": "76"
+                },
+                {
+                  "value": "6",
+                  "frequency": "27"
+                },
+                {
+                  "value": "7",
+                  "frequency": "58"
+                },
+                {
+                  "value": "8",
+                  "frequency": "83"
+                },
+                {
+                  "value": "9",
+                  "frequency": "65"
+                },
+                {
+                  "value": "10",
+                  "frequency": "8"
+                },
+                {
+                  "value": "11",
+                  "frequency": "63"
+                },
+                {
+                  "value": "12",
+                  "frequency": "97"
+                }
+              ]
+            },
+            {
+              "propName": "difficulty",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "easy",
+                  "frequency": "86"
+                },
+                {
+                  "value": "medium",
+                  "frequency": "7"
+                },
+                {
+                  "value": "hard",
+                  "frequency": "25"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "100",
+        "chaosRate": "5",
+        "chanceToChurnEveryDay": "20",
+        "chanceToBeSeenEveryDay": "17",
+        "cohortName": "Student",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": true,
+          "isiOS": true,
+          "isAndroid": true,
+          "hasDefaultEventProps": true,
+          "hasDefaultPeopleProps": true,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 46,
+          "dailyChance": 96
+        },
+        "events": [
+          {
+            "eventName": "Log In"
+          },
+          {
+            "eventName": "View Grades"
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "Account Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Student",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "Membership Type",
+          "dataType": "string",
+          "values": [
+            {
+              "value": "Free",
+              "frequency": "25"
+            }
+          ]
+        },
+        {
+          "propName": "Num Classrooms",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 10,
+            "median": "2",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "43",
+            "chaosRate": "13",
+            "isFirstTime": true,
+            "flowName": "🙋 New Student"
+          },
+          "events": [
+            {
+              "eventName": "Invited",
+              "properties": [
+                {
+                  "propName": "method",
+                  "dataType": "string",
+                  "values": [
+                    {
+                      "value": "email",
+                      "frequency": "25"
+                    },
+                    {
+                      "value": "link",
+                      "frequency": "25"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eventName": "Sign Up"
+            },
+            {
+              "eventName": "Account Created"
+            },
+            {
+              "eventName": "Profile Complete"
+            }
+          ],
+          "superProps": []
+        },
+        {
+          "meta": {
+            "targetConversion": "56",
+            "chaosRate": "5",
+            "isFirstTime": false,
+            "flowName": "🏫 coursework"
+          },
+          "events": [
+            {
+              "eventName": "Open Class"
+            },
+            {
+              "eventName": "Read Assignment"
+            },
+            {
+              "eventName": "Complete Assignment"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "Subject",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Art",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Science",
+                  "frequency": "25"
+                },
+                {
+                  "value": "English",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Spanish",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Math",
+                  "frequency": "25"
+                },
+                {
+                  "value": "Computer Science",
+                  "frequency": "25"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "groups": [
+        {
+          "groupKey": "classroom_id",
+          "groupEntityName": "classroom",
+          "group$NameSelection": "entity",
+          "addDefaultGroupProps": true,
+          "groupValueType": "number",
+          "groupValues": {
+            "min": 1,
+            "max": "1614",
+            "allowDecimals": false
+          },
+          "groupProfileProps": [
+            {
+              "propName": "subject",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "Art",
+                  "frequency": "73"
+                },
+                {
+                  "value": "Science",
+                  "frequency": "84"
+                },
+                {
+                  "value": "English",
+                  "frequency": "83"
+                },
+                {
+                  "value": "Spanish",
+                  "frequency": "46"
+                },
+                {
+                  "value": "Math",
+                  "frequency": "77"
+                },
+                {
+                  "value": "Computer Science",
+                  "frequency": "84"
+                }
+              ]
+            },
+            {
+              "propName": "grade",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "K",
+                  "frequency": "46"
+                },
+                {
+                  "value": "1",
+                  "frequency": "92"
+                },
+                {
+                  "value": "2",
+                  "frequency": "11"
+                },
+                {
+                  "value": "3",
+                  "frequency": "69"
+                },
+                {
+                  "value": "4",
+                  "frequency": "51"
+                },
+                {
+                  "value": "5",
+                  "frequency": "76"
+                },
+                {
+                  "value": "6",
+                  "frequency": "27"
+                },
+                {
+                  "value": "7",
+                  "frequency": "58"
+                },
+                {
+                  "value": "8",
+                  "frequency": "83"
+                },
+                {
+                  "value": "9",
+                  "frequency": "65"
+                },
+                {
+                  "value": "10",
+                  "frequency": "8"
+                },
+                {
+                  "value": "11",
+                  "frequency": "63"
+                },
+                {
+                  "value": "12",
+                  "frequency": "97"
+                }
+              ]
+            },
+            {
+              "propName": "difficulty",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "easy",
+                  "frequency": "86"
+                },
+                {
+                  "value": "medium",
+                  "frequency": "7"
+                },
+                {
+                  "value": "hard",
+                  "frequency": "25"
+                }
+              ]
+            },
+            {
+              "propName": "# of students",
+              "dataType": "number",
+              "values": {
+                "min": 5,
+                "max": 100,
+                "median": "53",
+                "allowDecimals": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "eventPool": {
+    "events": [
+      {
+        "eventName": "grade assignment",
+        "properties": [
+          {
+            "propName": "score",
+            "dataType": "number",
+            "values": {
+              "min": 50,
+              "max": 100,
+              "median": "81",
+              "allowDecimals": false
+            }
+          }
+        ]
+      },
+      {
+        "eventName": "Create Class",
+        "properties": [
+          {
+            "propName": "Classroom Type",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "Organic",
+                "frequency": "74"
+              },
+              {
+                "value": "Google Classroom Import",
+                "frequency": "25"
+              }
+            ]
+          },
+          {
+            "propName": "Subject",
+            "dataType": "string",
+            "values": [
+              {
+                "value": "Art",
+                "frequency": "25"
+              },
+              {
+                "value": "Science",
+                "frequency": "25"
+              },
+              {
+                "value": "English",
+                "frequency": "25"
+              },
+              {
+                "value": "Spanish",
+                "frequency": "25"
+              },
+              {
+                "value": "Math",
+                "frequency": "25"
+              },
+              {
+                "value": "Computer Science",
+                "frequency": "25"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

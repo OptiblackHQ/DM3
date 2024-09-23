@@ -1,0 +1,282 @@
+<!-- master styles -->
+<link rel="stylesheet" href="./css/globals.css">
+
+<div id="container">
+    <div id="wrapper">
+        <img src="./assets/diceRoll.gif" alt="dice roll" id="dice" height="120" />
+        <h1 id="title">dungeon master lite</h1>
+        <button href="/" id="advanced">advanced mode</button>
+        <button href="#" id="helpVideo">halp!?</button>
+        <button href="#" id="tools">tools</button>
+    </div>
+</div>
+
+
+
+<!-- tools modal -->
+<div id="toolsModal" class="modal">
+    <!-- Modal content -->
+    <div class="modalContent">
+        <span class="close">&times;</span>
+        <div id="top">
+            <div id="leftPane">
+                <h1 id="templateThings">lists of things</h1><button id="addMoreProps"> add more</button>
+                <ul id="stuff">
+                    <!-- data comes from: https://docs.google.com/spreadsheets/d/1nXs-ZyyVoen8gnk_GAQfBsFAIHsLK6TvWBtUBXVH96s/edit?usp=sharing -->
+                </ul>
+                <h1>$experiment stuff</h1>
+                <ul id="stuff">
+                    <li><a href="https://help.mixpanel.com/hc/en-us/articles/360038439952-Experiments#add-experiments-to-an-implementation" target="_blank">mp default names</a>: <input type="text" placeholder="$experiment_started, Experiment name, Variant name" disabled />
+                        <span class="cut">✂️</span><span class="copyText hide">copied!</span>
+                    </li>
+                    <li>experiment type: <input type="text" placeholder="UI, Flow, Message, Wizard" disabled />
+                        <span class="cut">✂️</span><span class="copyText hide">copied!</span>
+                    </li>
+                    <li>exerpiment variant: <input type="text" placeholder="Group A, Group B, Group C, Control, Control" disabled />
+                        <span class="cut">✂️</span><span class="copyText hide">copied!</span>
+                    </li>
+                    <li>experiment name: <input type="text" placeholder="Design Tweaks, Onboarding Redesign, Flow 1, Flow 2, Simplified Purchase, Dark Mode" disabled />
+                        <span class="cut">✂️</span><span class="copyText hide">copied!</span>
+                    </li>
+                </ul>
+            </div>
+            <div id="middleBottom">
+                <h1>scratchpad</h1>
+                <textarea id="scratchpad" placeholder="feel free to scribbe notes and such here..."></textarea>
+            </div>
+        </div>
+    </div>
+
+
+    <style type="text/css">
+        #templateThings {
+            display: inline-block;
+        }
+
+        #addMoreProps {
+            margin-left: 16px;
+        }
+
+        #scratchpad {
+            font-family: monospace;
+            font-size: 14px;
+            width: 40%;
+            height: 250px;
+        }
+
+        #leftPane {
+            width: 50%;
+            float: left;
+        }
+
+        #rightPane {
+            width: 50%;
+            float: right;
+        }
+
+        .modalContent ul {
+            list-style-type: none;
+        }
+
+        .modalContent li {
+            padding: 4px;
+        }
+
+        .modalContent span.cut {
+            padding-left: 8px;
+            opacity: .5
+        }
+
+        .modalContent input {
+            width: 17vw;
+        }
+
+        ul#emoji {
+            display: flex;
+            flex-wrap: wrap;
+            width: 90%;
+        }
+
+        .modalContent ul#emoji input {
+            width: 24px;
+            font-size: 18px;
+        }
+
+        ul#emoji span.cut {
+            padding-left: 0px;
+            padding-right: 8px;
+        }
+
+        .modalContent span.cut:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+
+
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgb(0, 0, 0);
+            background-color: rgba(0, 0, 0, 0.4);
+
+        }
+
+
+        .modalContent {
+            background-color: #fefefe;
+            padding: 20px;
+            border: 1px solid #888;
+            position: absolute;
+            left: 12%;
+            /* top: 15%; */
+            width: 75.6%;
+            padding-bottom: 6%;
+        }
+
+
+
+
+        .close {
+            color: #aaaaaa;
+            float: right;
+            font-size: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            display: none;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .copyText {
+            color: var(--primary);
+            padding-left: 13px;
+            opacity: .5;
+        }
+
+        .hide {
+            display: none;
+
+        }
+
+        img#dice {
+            left: -32px;
+        }
+
+        #zoomControls {
+            padding-left: 97%;
+            opacity: .5;
+        }
+
+
+        #zoomControls button {
+            outline: 0;
+        }
+
+        #zoomControls button:hover {
+            opacity: 1;
+            background-color: var(--altColor);
+            cursor: pointer;
+            color: var(--primary);
+
+        }
+
+
+        #zoomControls button:active {
+            background-color: var(--highlightText);
+        }
+
+        #bigger {
+            margin-left: -23px !important;
+        }
+
+        #container {
+            z-index: 99;
+            position: inherit;
+            width: 100%;
+            height: 60px;
+            top: 0px;
+
+        }
+
+        #wrapper {
+            width: 100%;
+            height: 60px;
+            background-color: var(--primary);
+            position: relative;
+        }
+
+        #wrapper * {
+            margin: 0;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        #dice {
+            padding-left: 10px;
+        }
+
+        #title {
+            padding-left: 80px;
+            font-weight: 100;
+            color: var(--lightText);
+        }
+
+        #tools {
+            padding: 6px;
+            margin-left: 89%;
+        }
+
+        #advanced {
+            margin-left: 73%;
+            padding: 6px;
+        }
+
+        #helpVideo {
+            margin-left: 83%;
+            padding: 6px;
+        }
+
+
+        button {
+            opacity: .5;
+
+            letter-spacing: -.1px;
+            font-size: 100%;
+            font: inherit;
+            text-rendering: optimizeLegibility;
+            border-radius: 5px;
+            cursor: pointer;
+            display: inline-block;
+            outline: 0;
+            white-space: nowrap;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button:hover {
+            opacity: 1;
+            background-color: var(--white);
+            cursor: pointer;
+        }
+
+        button:active {
+            background-color: var(--highlightText);
+        }
+
+        button {
+            border: 0;
+        }
+    </style>

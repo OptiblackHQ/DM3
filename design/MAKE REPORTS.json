@@ -1,0 +1,333 @@
+﻿{
+  "config": {
+    "name": "testing report making",
+    "token": "bdea8a43b50daf8a81586cc747088ada",
+    "secret": "2a2a4b3b22d408d0d0c9a4808236eb8f",
+    "seed": "for it is me, the big",
+    "size": "medium",
+    "algo": "predictablePolly",
+    "startDate": "2021-02-01",
+    "serviceAcct": "iAmTheOneWhoKnocks.53043d.mp-service-account",
+    "pass": "0Mj1kMVLHRI1kDv0kRc1SDM9uXigmvTy",
+    "workspace": "2884175",
+    "endDate": "2021-03-28"
+  },
+  "cohorts": [
+    {
+      "meta": {
+        "percentPopulation": "100",
+        "chaosRate": "83",
+        "chanceToChurnEveryDay": "34",
+        "chanceToBeSeenEveryDay": "100",
+        "cohortName": "core users",
+        "switches": {
+          "hasCampaigns": false,
+          "isWeb": false,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": false,
+          "hasDefaultPeopleProps": false,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 15,
+          "dailyChance": 56
+        },
+        "events": [
+          {
+            "eventName": "foo"
+          },
+          {
+            "eventName": "bar"
+          },
+          {
+            "eventName": "baz"
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "people number",
+          "dataType": "number",
+          "values": {
+            "min": 1,
+            "max": 5000,
+            "median": "2501",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "5",
+            "isFirstTime": true,
+            "flowName": "onboard"
+          },
+          "events": [
+            {
+              "eventName": "OB-one"
+            },
+            {
+              "eventName": "OB-two"
+            },
+            {
+              "eventName": "OB-three"
+            },
+            {
+              "eventName": "OB-four"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "OB-super",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "X",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Y",
+                  "frequency": "44"
+                },
+                {
+                  "value": "Z",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Q",
+                  "frequency": "1"
+                },
+                {
+                  "value": "R",
+                  "frequency": "29"
+                },
+                {
+                  "value": "S",
+                  "frequency": "50"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "meta": {
+            "targetConversion": "89",
+            "chaosRate": "85",
+            "isFirstTime": false,
+            "flowName": "usage"
+          },
+          "events": [
+            {
+              "eventName": "US-one"
+            },
+            {
+              "eventName": "US-two"
+            },
+            {
+              "eventName": "US-three"
+            },
+            {
+              "eventName": "US-four"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "OB-super",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "X",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Y",
+                  "frequency": "44"
+                },
+                {
+                  "value": "Z",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Q",
+                  "frequency": "1"
+                },
+                {
+                  "value": "R",
+                  "frequency": "29"
+                },
+                {
+                  "value": "S",
+                  "frequency": "50"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meta": {
+        "percentPopulation": "9",
+        "chaosRate": "100",
+        "chanceToChurnEveryDay": "100",
+        "chanceToBeSeenEveryDay": "100",
+        "cohortName": "crazy users",
+        "switches": {
+          "hasCampaigns": true,
+          "isWeb": false,
+          "isiOS": false,
+          "isAndroid": false,
+          "hasDefaultEventProps": false,
+          "hasDefaultPeopleProps": false,
+          "isAnon": false,
+          "isPowerCohort": false
+        }
+      },
+      "randomEvents": {
+        "meta": {
+          "chaosRate": 31,
+          "dailyChance": 66
+        },
+        "events": [
+          {
+            "eventName": "foo"
+          },
+          {
+            "eventName": "bar"
+          },
+          {
+            "eventName": "baz"
+          }
+        ]
+      },
+      "peopleProps": [
+        {
+          "propName": "people number",
+          "dataType": "number",
+          "values": {
+            "min": 5001,
+            "max": 10000,
+            "median": "7501",
+            "allowDecimals": false
+          }
+        }
+      ],
+      "eventFlows": [
+        {
+          "meta": {
+            "targetConversion": "50",
+            "chaosRate": "50",
+            "isFirstTime": true,
+            "flowName": "onboard"
+          },
+          "events": [
+            {
+              "eventName": "OB-one"
+            },
+            {
+              "eventName": "OB-two"
+            },
+            {
+              "eventName": "OB-three"
+            },
+            {
+              "eventName": "OB-four"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "OB-super",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "X",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Y",
+                  "frequency": "44"
+                },
+                {
+                  "value": "Z",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Q",
+                  "frequency": "1"
+                },
+                {
+                  "value": "R",
+                  "frequency": "29"
+                },
+                {
+                  "value": "S",
+                  "frequency": "50"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "meta": {
+            "targetConversion": "89",
+            "chaosRate": "89",
+            "isFirstTime": false,
+            "flowName": "usage"
+          },
+          "events": [
+            {
+              "eventName": "US-one"
+            },
+            {
+              "eventName": "US-two"
+            },
+            {
+              "eventName": "US-three"
+            },
+            {
+              "eventName": "US-four"
+            }
+          ],
+          "superProps": [
+            {
+              "propName": "OB-super",
+              "dataType": "string",
+              "values": [
+                {
+                  "value": "X",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Y",
+                  "frequency": "44"
+                },
+                {
+                  "value": "Z",
+                  "frequency": "50"
+                },
+                {
+                  "value": "Q",
+                  "frequency": "1"
+                },
+                {
+                  "value": "R",
+                  "frequency": "29"
+                },
+                {
+                  "value": "S",
+                  "frequency": "50"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
